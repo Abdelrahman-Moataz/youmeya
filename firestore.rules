@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Closed on 2027-01-01: the database was readable without authentication.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
