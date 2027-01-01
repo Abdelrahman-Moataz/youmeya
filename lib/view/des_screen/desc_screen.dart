@@ -43,13 +43,11 @@ class DescriptionScreen extends StatelessWidget {
                   SizedBox(
                     height: h * 0.40,
                     width: w,
-                    child: Expanded(
-                      child: Container(
-                        decoration: const BoxDecoration(
-                          image: DecorationImage(
-                            fit: BoxFit.cover,
-                            image: AssetImage(serviesImage),
-                          ),
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: AssetImage(serviesImage),
                         ),
                       ),
                     ),
