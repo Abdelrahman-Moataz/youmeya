@@ -44,3 +44,4 @@ app.*.map.json
 
 # Never commit service account credentials
 secrets/
+functions/node_modules/
