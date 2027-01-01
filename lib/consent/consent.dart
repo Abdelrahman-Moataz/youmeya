@@ -1,6 +1,5 @@
 export 'package:firebase_storage/firebase_storage.dart';
 export 'package:image_picker/image_picker.dart';
-export 'package:google_sign_in/google_sign_in.dart';
 export 'package:cloud_firestore/cloud_firestore.dart';
 export 'package:firebase_auth/firebase_auth.dart';
 export 'package:firebase_core/firebase_core.dart';
@@ -19,4 +18,3 @@ export 'package:flutter_rating_bar/flutter_rating_bar.dart';
 export 'package:gsheets/gsheets.dart';
 export 'google_sheet.dart';
 export 'package:connectivity_plus/connectivity_plus.dart';
-export 'package:internet_connection_checker/internet_connection_checker.dart';

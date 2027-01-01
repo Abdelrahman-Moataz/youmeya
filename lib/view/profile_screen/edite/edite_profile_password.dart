@@ -45,9 +45,15 @@ class EditeProfilePassword extends StatelessWidget {
                 children: [
                   40.heightBox,
                   customTextField(
-                      title: "Password",
+                      title: "Current password",
                       hint: "**********",
-                      isPass: false,
+                      isPass: true,
+                      controller: controller.oldPassController),
+                  20.heightBox,
+                  customTextField(
+                      title: "New password",
+                      hint: "**********",
+                      isPass: true,
                       controller: controller.newPassController),
                   20.heightBox,
                   controller.isLoading.value
@@ -60,12 +66,22 @@ class EditeProfilePassword extends StatelessWidget {
                               onPress: () async {
                                 controller.isLoading(true);
 
-                                // if all password matched data base
-                                await controller.updateProfilePassword(
-                                  password: controller.newPassController.text,
+                                // Firebase Auth owns the password; the profile
+                                // document never stores it.
+                                final error =
+                                    await controller.updateProfilePassword(
+                                  currentPassword:
+                                      controller.oldPassController.text,
+                                  newPassword: controller.newPassController.text,
                                 );
-                                VxToast.show(context, msg: "Updated");
-                                Get.back();
+                                if (error == null) {
+                                  controller.oldPassController.clear();
+                                  controller.newPassController.clear();
+                                  VxToast.show(context, msg: "Updated");
+                                  Get.back();
+                                } else {
+                                  VxToast.show(context, msg: error);
+                                }
                                                             },
                               color: mainColor,
                               textColor: whiteColor,

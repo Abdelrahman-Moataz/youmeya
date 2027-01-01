@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:youmeya/consent/consent.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart';
@@ -16,12 +15,21 @@ class ProfileController extends GetxController {
   var newPassController = TextEditingController();
   var phoneNumberController = TextEditingController();
 
+  /// Bytes of the picked image, so the same code path works on web.
+  var profileImBytes = Uint8List(0).obs;
+
+  Future<Uint8List> pickedImageBytes() async {
+    if (profileImBytes.value.isNotEmpty) return profileImBytes.value;
+    throw Exception("No image selected.");
+  }
+
   changeImage(context) async {
     try {
       final img = await ImagePicker()
           .pickImage(source: ImageSource.gallery, imageQuality: 70);
       if (img == null) return;
       profileImPath.value = img.path;
+      profileImBytes.value = await img.readAsBytes();
     } on PlatformException catch (e) {
       VxToast.show(context, msg: e.toString());
     }
@@ -43,7 +51,12 @@ class ProfileController extends GetxController {
       var destination = 'images/${currentUser!.uid}/$fileName';
       Reference ref = FirebaseStorage.instance.ref().child(destination);
 
-      TaskSnapshot uploadTask = await ref.putFile(File(profileImPath.value));
+      // putData works on mobile and web alike, unlike putFile which needs dart:io.
+      final bytes = await pickedImageBytes();
+      TaskSnapshot uploadTask = await ref.putData(
+        bytes,
+        SettableMetadata(contentType: 'image/jpeg'),
+      );
       if (uploadTask.state == TaskState.success) {
         profileImageLink = await ref.getDownloadURL();
         print("Profile image uploaded successfully. Download URL: $profileImageLink");
@@ -83,12 +96,27 @@ class ProfileController extends GetxController {
     isLoading(false);
   }
 
-  updateProfilePassword({password}) async {
-    var store = fireStore.collection('users').doc(currentUser!.uid);
-    await store.set({
-      'password': password,
-    }, SetOptions(merge: true));
-    isLoading(false);
+  /// Changes the password through Firebase Auth. The Firestore document never
+  /// holds a password.
+  Future<String?> updateProfilePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.email == null) return "You are not signed in.";
+    try {
+      final cred = EmailAuthProvider.credential(
+        email: user.email!,
+        password: currentPassword,
+      );
+      await user.reauthenticateWithCredential(cred);
+      await user.updatePassword(newPassword);
+      isLoading(false);
+      return null;
+    } on FirebaseAuthException catch (e) {
+      isLoading(false);
+      return e.message ?? e.code;
+    }
   }
 
 

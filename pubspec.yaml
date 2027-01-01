@@ -45,12 +45,10 @@ dependencies:
   firebase_storage: ^11.6.8
   cloud_firestore: ^4.15.7
   image_picker: ^0.8.7+5
-  google_sign_in: ^5.2.1
   flutter_rating_bar: ^4.0.1
   progress_tracker: ^0.0.3
   gsheets: ^0.5.0
   connectivity_plus: ^2.0.2
-  internet_connection_checker: ^0.0.1+4
   shared_preferences: ^2.0.8
   path_provider: ^2.0.9
   path: ^1.9.0

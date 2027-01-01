@@ -118,7 +118,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   .then((value) async{
                                 return await controller.storeUserData(
                                   email: controller.emailController.text,
-                                  password: controller.passwordController.text,
                                 );
                               }).then((value) {
                                 VxToast.show(context, msg: loggedIn);

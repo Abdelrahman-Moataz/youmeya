@@ -35,7 +35,7 @@ class _NavBarState extends State<NavBar> {
   void getConnectivity() {
     subscription = Connectivity().onConnectivityChanged.listen(
           (ConnectivityResult result) async {
-        isDeviceConnected = await InternetConnectionChecker().hasConnection;
+        isDeviceConnected = result != ConnectivityResult.none;
         if (!isDeviceConnected && !isAlertSet) {
           showDialogBox();
           setState(() {
@@ -110,7 +110,7 @@ class _NavBarState extends State<NavBar> {
                 onPressed: ()async{
                   Navigator.pop(context,"cancel");
                   setState(() {isAlertSet = false;});
-                  isDeviceConnected = await InternetConnectionChecker().hasConnection;
+                  isDeviceConnected = result != ConnectivityResult.none;
                   if(!isDeviceConnected){
                     showDialogBox();
                     setState(() {isAlertSet = true;});
