@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import 'package:youmeya/consent/consent.dart';
+import 'package:youmeya/consent/store_api.dart';
 
 class SubmitDataPage extends StatefulWidget {
   @override
@@ -34,15 +33,8 @@ class _SubmitDataPageState extends State<SubmitDataPage> {
     };
 
     try {
-      final wooCommerceUrl = Uri.parse('https://youmeya.online/wp-json/wc/v3/orders');
-      final wooCommerceResponse = await http.post(
-        wooCommerceUrl,
-        headers: {
-          'Authorization': 'Basic ' + base64Encode(utf8.encode(keySecret)),
-          'Content-Type': 'application/json',
-        },
-        body: json.encode(data),
-      );
+      // The store credentials live in the API function, never in the app.
+      final wooCommerceResponse = await StoreApi.createOrder(data);
 
       if (wooCommerceResponse.statusCode == 201) {
         print("Data successfully sent to WooCommerce");

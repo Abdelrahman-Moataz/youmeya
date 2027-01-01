@@ -4,9 +4,8 @@ import 'package:velocity_x/velocity_x.dart';
 import 'dart:convert';
 
 import 'package:youmeya/consent/firebase_consts.dart';
+import 'package:youmeya/consent/store_api.dart';
 import 'package:youmeya/view/bite_screen/push-data.dart';
-
-import '../../consent/strings.dart';
 
 class BiteScreen extends StatefulWidget {
   @override
@@ -23,19 +22,20 @@ class _BiteScreenState extends State<BiteScreen> {
     fetchOrderData();
   }
 
-  Future<void> fetchOrderData() async {
-    final url = Uri.parse('https://youmeya.online/wp-json/wc/v3/orders');
-    final response = await http.get(
-      url,
-      headers: {
-        'Authorization': 'Basic ' +
-            base64Encode(utf8.encode(
-                keySecret)),
-      },
-    );
+  String? errorMessage;
 
-    //   your_consumer_key:   ck_151d324e1d67bb8edb282464dcac44d64159bc96
-    //    Consumer secret	   cs_353042a0647cc89360319b332fab2a0d07930daa
+  Future<void> fetchOrderData() async {
+    final http.Response response;
+    try {
+      // The store credentials live in the API function, never in the app.
+      response = await StoreApi.listOrders();
+    } catch (e) {
+      setState(() {
+        errorMessage = e.toString();
+        isLoading = false;
+      });
+      return;
+    }
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
@@ -49,8 +49,8 @@ class _BiteScreenState extends State<BiteScreen> {
         isLoading = false;
       });
     } else {
-      print("Failed to fetch orders: ${response.statusCode}");
       setState(() {
+        errorMessage = "Could not load orders (${response.statusCode}).";
         isLoading = false;
       });
     }

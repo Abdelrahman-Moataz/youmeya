@@ -1,8 +1,7 @@
 import 'package:youmeya/consent/consent.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:youmeya/consent/store_api.dart';
 import 'package:youmeya/view/home_secreen/home_screen.dart';
 import 'package:youmeya/view/nav_bar/nav_bar.dart';
 
@@ -32,15 +31,8 @@ class ConfirmationPage extends StatelessWidget {
       print("Bid successfully added to Firebase");
 
       // Send to WooCommerce API
-      final wooCommerceUrl = Uri.parse('https://youmeya.online/wp-json/wc/v3/bidding');
-      final wooCommerceResponse = await http.post(
-        wooCommerceUrl,
-        headers: {
-          'Authorization': 'Basic ' + base64Encode(utf8.encode(keySecret)),
-          'Content-Type': 'application/json',
-        },
-        body: json.encode(orderData),
-      );
+      // The store credentials live in the API function, never in the app.
+      final wooCommerceResponse = await StoreApi.createBid(orderData);
 
       if (wooCommerceResponse.statusCode == 201) {
         print("Bid successfully added to WooCommerce");

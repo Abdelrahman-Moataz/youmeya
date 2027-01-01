@@ -1,0 +1,11 @@
+{
+  "name": "youmeya-functions",
+  "description": "Server side for the youmeya app: holds the store credentials the client must never see.",
+  "engines": { "node": "20" },
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^5.1.1"
+  }
+}
