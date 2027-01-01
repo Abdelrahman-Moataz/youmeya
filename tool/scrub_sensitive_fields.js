@@ -21,6 +21,13 @@ const TARGETS = [
 
 const apply = process.argv.includes('--apply');
 const dryRun = !apply;
+const backupIndex = process.argv.indexOf('--backup');
+const backupPath = backupIndex > -1 ? process.argv[backupIndex + 1] : '';
+
+if (apply && !backupPath) {
+  console.error('Refusing to change data without --backup <path>: take the backup first.');
+  process.exit(2);
+}
 
 function token() {
   return execSync('gcloud auth print-access-token', { encoding: 'utf8' }).trim();
@@ -88,8 +95,24 @@ async function scrub(target, tok) {
   return changed;
 }
 
+async function backup(tok, path) {
+  const fs = require('fs');
+  const collections = (await api(':listCollectionIds', {
+    method: 'POST',
+    body: JSON.stringify({ pageSize: 200 }),
+  }, tok)).collectionIds || [];
+  const dump = { project: PROJECT, takenAt: new Date().toISOString(), collections: {} };
+  for (const name of collections) {
+    dump.collections[name] = await listDocuments(name, tok);
+    console.log(`backed up ${name}: ${dump.collections[name].length} documents`);
+  }
+  fs.writeFileSync(path, JSON.stringify(dump, null, 2));
+  console.log(`backup written to ${path}`);
+}
+
 (async () => {
   const tok = token();
+  if (backupPath) await backup(tok, backupPath);
   let total = 0;
   for (const target of TARGETS) total += await scrub(target, tok);
   console.log(dryRun ? `DRY RUN: ${total} documents would change` : `DONE: ${total} documents changed`);
