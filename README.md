@@ -1,16 +1,33 @@
-# youmeya
+# Youmeya (يومية)
 
-A new Flutter project.
+Home-services booking app built with Flutter. A customer picks a service
+(normal cleaning, deep cleaning, dry cleaning, dry cleaning and iron, packages
+and moves, furniture cleaning), sets the hours, date, time and address, and
+providers send price bids the customer can accept.
 
-## Getting Started
+- **Web:** https://abdelrahman-moataz.github.io/youmeya/
+- **Android APK:** [youmeya.apk](https://github.com/Abdelrahman-Moataz/youmeya/releases/download/apk-latest/youmeya.apk)
 
-This project is a starting point for a Flutter application.
+The web build asks for an email and password; for a new account, any address
+works and the form takes a few seconds.
 
-A few resources to get you started if this is your first Flutter project:
+## Screenshots
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+<p align="center">
+  <img src="docs/login.png" width="240" alt="Login screen">
+  <img src="docs/home.png" width="240" alt="Home screen with the service tiles">
+  <img src="docs/profile.png" width="240" alt="Profile screen">
+</p>
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Tech
+
+- Flutter, with the Android app and the web build coming from the same code
+- Firebase Auth for sign-in
+- Cloud Firestore for the service catalogue, cart, saved addresses, orders and
+  bids
+- Cloud Functions (Node.js) as a store proxy, so the store credentials stay on
+  the server
+- GitHub Actions builds the web bundle into `gh-pages` and the release APK
+
+The app's interface is in English; the name and the splash tagline are in
+Arabic.
