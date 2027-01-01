@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:youmeya/consent/consent.dart';
 import 'package:youmeya/view/nav_bar/nav_bar.dart';
 import 'package:youmeya/view/splash_screen/splash_screen.dart';
