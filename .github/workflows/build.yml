@@ -1,5 +1,8 @@
 name: Build web and APK
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [ "Main", "revival/**" ]
@@ -24,6 +27,15 @@ jobs:
         with:
           name: web-build
           path: build/web
+      # The site is served from the gh-pages branch, so the built bundle has to
+      # be published there. Without this every change needs a manual push.
+      - name: Publish to GitHub Pages
+        if: github.ref == 'refs/heads/Main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web
+          publish_branch: gh-pages
 
   apk:
     name: APK build
