@@ -1,7 +1,80 @@
 rules_version = '2';
+
+// Youmeya Firestore rules.
+//
+// Every read and write needs a signed-in user, and a user only ever reaches
+// their own documents. The catalogue is readable by signed-in users and
+// writable only from the console. Collections that the client does not use
+// are closed.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Closed on 2027-01-01: the database was readable without authentication.
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    // Profile document. New documents are keyed by the Firebase Auth uid; some
+    // older documents are keyed by an auto id and carry the uid in `id`.
+    match /users/{userId} {
+      allow read: if signedIn() &&
+        (request.auth.uid == userId || resource.data.get('id', '') == uid());
+      allow create, update: if signedIn() &&
+        request.auth.uid == userId &&
+        request.resource.data.id == uid() &&
+        !request.resource.data.keys().hasAny(['password']);
+      allow delete: if false;
+    }
+
+    // Catalogue: readable by signed-in users, written only from the console.
+    match /product/{docId}         { allow read: if signedIn(); allow write: if false; }
+    match /services/{docId}        { allow read: if signedIn(); allow write: if false; }
+    match /service_details/{docId} { allow read: if signedIn(); allow write: if false; }
+    match /promos/{docId}          { allow read: if signedIn(); allow write: if false; }
+    match /systemConfig/{docId}    { allow read: if signedIn(); allow write: if false; }
+
+    // Cart lines, owned through `added_by`.
+    match /cart/{docId} {
+      allow read: if signedIn() && resource.data.added_by == uid();
+      allow create: if signedIn() && request.resource.data.added_by == uid();
+      allow update, delete: if signedIn() && resource.data.added_by == uid();
+    }
+
+    // Saved addresses, owned through `id`.
+    match /location/{docId} {
+      allow read: if signedIn() && resource.data.get('id', '') == uid();
+      allow create: if signedIn() && request.resource.data.id == uid();
+      allow update, delete: if signedIn() && resource.data.get('id', '') == uid();
+    }
+
+    // Orders, owned through `order_by`. No card data is ever accepted.
+    match /orders/{docId} {
+      allow read: if signedIn() && resource.data.order_by == uid();
+      allow create: if signedIn() &&
+        request.resource.data.order_by == uid() &&
+        !request.resource.data.keys().hasAny(['cardNumber', 'cardCVC', 'cardExpiry']);
+      allow update: if signedIn() &&
+        resource.data.order_by == uid() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['order_review', 'oder_rating']);
+      allow delete: if false;
+    }
+
+    // Half-finished quote and bidding flows: a signed-in user may submit one,
+    // and may read their own bid. Nothing is readable anonymously.
+    match /requests/{docId} {
+      allow create: if signedIn();
+      allow read, update, delete: if false;
+    }
+    match /bidding/{docId} {
+      allow read: if signedIn() && resource.data.get('user_uid', '') == uid();
+      allow create: if signedIn() && request.resource.data.user_uid == uid();
+      allow update, delete: if false;
+    }
+
+    // Everything else (chats, orders2, cleaning, ...) stays closed to clients.
     match /{document=**} {
       allow read, write: if false;
     }
