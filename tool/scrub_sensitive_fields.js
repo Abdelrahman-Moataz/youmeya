@@ -77,13 +77,15 @@ async function scrub(target, tok) {
     }
     console.log(`${dryRun ? 'would scrub' : 'scrubbing'} ${doc.name} -> ${present.join(', ')}`);
     if (!dryRun) {
-      const mask = Object.keys(kept)
-        .map((k) => `updateMask.fieldPaths=${encodeURIComponent(k)}`)
+      // A field listed in the update mask but absent from the request body is
+      // deleted, so the mask names exactly the fields being removed.
+      const mask = present
+        .map((f) => `updateMask.fieldPaths=${encodeURIComponent(f)}`)
         .join('&');
       const id = doc.name.split('/documents/')[1];
       await api(`/${id}?${mask}`, {
         method: 'PATCH',
-        body: JSON.stringify({ fields: kept }),
+        body: JSON.stringify({ fields: {} }),
       }, tok);
       const after = await api(`/${id}`, {}, tok);
       const still = target.fields.filter((f) => fieldNames(after).includes(f));
