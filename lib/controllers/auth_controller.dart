@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:youmeya/consent/consent.dart';
 
@@ -158,18 +158,19 @@ class AuthController extends GetxController {
   // }
 
   ///storing data method
-  Future<void> storeUserData({required String email, required String password}) async {
+  /// Creates the user's profile document. The password is deliberately not
+  /// part of it: Firebase Auth owns the credential and nothing else should.
+  Future<void> storeUserData({required String email}) async {
     User? currentUser = FirebaseAuth.instance.currentUser;
     if (currentUser != null) {
       DocumentReference store = FirebaseFirestore.instance.collection('users').doc(currentUser.uid);
       await store.set({
         'name': "name",
-        'password': password,
         'email': email,
         'imageUrl': '',
         'phone_number': "",
         'id': currentUser.uid,
-      });
+      }, SetOptions(merge: true));
     }
   }
 
@@ -215,59 +216,6 @@ class AuthController extends GetxController {
   }
 
 
-  /// google signup method
-
-  Future<UserCredential> signInWithGoogle() async {
-    // Trigger the authentication flow
-    final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
-
-    // Obtain the auth details from the request
-    final GoogleSignInAuthentication? googleAuth =
-        await googleUser?.authentication;
-
-    // Create a new credential
-    final credential = GoogleAuthProvider.credential(
-      accessToken: googleAuth?.accessToken,
-      idToken: googleAuth?.idToken,
-    );
-
-    // Once signed in, return the UserCredential
-    return await FirebaseAuth.instance.signInWithCredential(credential);
-  }
-
-  Future<void> storeUserDataToFirestore(
-      UserCredential userCredential, File image) async {
-    User user = userCredential.user!;
-
-    // Upload image to Firebase Storage
-    String imageURL = await uploadImageToStorage(image, user.uid);
-
-    // Store user data including image URL in Firestore
-    FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-      'displayName': user.displayName,
-      'email': user.email,
-      'photoURL': imageURL,
-      // Add more fields as needed
-    });
-  }
-
-  Future<String> uploadImageToStorage(File imageFile, String userID) async {
-    // Get a reference to the storage service
-    final Reference storageReference = FirebaseStorage.instance
-        .ref()
-        .child('user_images')
-        .child('$userID.jpg');
-
-    // Upload file to Firebase Storage
-    UploadTask uploadTask = storageReference.putFile(imageFile);
-
-    // Await the upload completion and get the image URL
-    TaskSnapshot taskSnapshot = await uploadTask.whenComplete(() => null);
-    String imageURL = await taskSnapshot.ref.getDownloadURL();
-
-    return imageURL;
-  }
-
   ///signOut method
 
   Future<void> signOutMethod(BuildContext context) async {
@@ -298,15 +246,21 @@ class AuthController extends GetxController {
     }
   }
 
+  /// Local cache cleanup. Browsers have no app directory, so this is a no-op
+  /// there; on native it clears the app's own documents and temp folders.
   Future<void> clearAppData() async {
-    final appDir = await getApplicationDocumentsDirectory();
-    if (appDir.existsSync()) {
-      appDir.deleteSync(recursive: true);
-    }
-
-    final tempDir = await getTemporaryDirectory();
-    if (tempDir.existsSync()) {
-      tempDir.deleteSync(recursive: true);
+    if (kIsWeb) return;
+    try {
+      final appDir = await getApplicationDocumentsDirectory();
+      if (appDir.existsSync()) {
+        appDir.deleteSync(recursive: true);
+      }
+      final tempDir = await getTemporaryDirectory();
+      if (tempDir.existsSync()) {
+        tempDir.deleteSync(recursive: true);
+      }
+    } catch (_) {
+      // Nothing to clear, or the platform does not expose these folders.
     }
   }
 

@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:youmeya/consent/consent.dart';
 import '../../../controllers/profile_controller.dart';
 
@@ -39,11 +38,21 @@ class EditProfileImage extends StatelessWidget {
 
                       /// else if controller path is not empty but data image url is
 
-                      : Image.file(
-                          File(controller.profileImPath.value),
-                          width: 100,
-                          fit: BoxFit.cover,
-                        ).box.roundedFull.clip(Clip.antiAlias).make(),
+                      : (controller.profileImBytes.value.isNotEmpty
+                          ? Image.memory(
+                              controller.profileImBytes.value,
+                              width: 100,
+                              fit: BoxFit.cover,
+                            )
+                          : Image.network(
+                              data['imageUrl'] ?? '',
+                              width: 100,
+                              fit: BoxFit.cover,
+                            ))
+                          .box
+                          .roundedFull
+                          .clip(Clip.antiAlias)
+                          .make(),
               10.heightBox,
 
               SizedBox(
