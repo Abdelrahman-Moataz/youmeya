@@ -1,5 +1,6 @@
 import 'package:youmeya/consent/consent.dart';
 import 'package:youmeya/controllers/profile_controller.dart';
+import 'package:youmeya/l10n/auth_errors.dart';
 
 class EditeProfilePassword extends StatelessWidget {
   const EditeProfilePassword({super.key});
@@ -20,14 +21,11 @@ class EditeProfilePassword extends StatelessWidget {
                   onPressed: () {
                     Get.back();
                   },
-                  icon: const Icon(
-                    Icons.arrow_back_ios_new_outlined,
-                    color: borderColor,
-                  ),
+                  icon: const BackArrowIcon(color: borderColor),
                 ),
-                const Text(
-                  "Edite my Password",
-                  style: TextStyle(
+                Text(
+                  context.l10n.editMyPassword,
+                  style: const TextStyle(
                     color: borderColor,
                     fontSize: 16,
                   ),
@@ -45,13 +43,13 @@ class EditeProfilePassword extends StatelessWidget {
                 children: [
                   40.heightBox,
                   customTextField(
-                      title: "Current password",
+                      title: context.l10n.currentPassword,
                       hint: "**********",
                       isPass: true,
                       controller: controller.oldPassController),
                   20.heightBox,
                   customTextField(
-                      title: "New password",
+                      title: context.l10n.newPassword,
                       hint: "**********",
                       isPass: true,
                       controller: controller.newPassController),
@@ -77,15 +75,16 @@ class EditeProfilePassword extends StatelessWidget {
                                 if (error == null) {
                                   controller.oldPassController.clear();
                                   controller.newPassController.clear();
-                                  VxToast.show(context, msg: "Updated");
+                                  VxToast.show(context, msg: context.l10n.updated);
                                   Get.back();
                                 } else {
-                                  VxToast.show(context, msg: error);
+                                  VxToast.show(context,
+                                      msg: authErrorText(context.l10n, error));
                                 }
                                                             },
                               color: mainColor,
                               textColor: whiteColor,
-                              title: "save")),
+                              title: context.l10n.save)),
                 ],
               ),
             ),

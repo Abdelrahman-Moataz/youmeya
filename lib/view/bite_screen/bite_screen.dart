@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:youmeya/consent/firebase_consts.dart';
 import 'package:youmeya/consent/store_api.dart';
+import 'package:youmeya/l10n/l10n.dart';
 import 'package:youmeya/view/bite_screen/push-data.dart';
 
 class BiteScreen extends StatefulWidget {
@@ -50,7 +51,8 @@ class _BiteScreenState extends State<BiteScreen> {
       });
     } else {
       setState(() {
-        errorMessage = "Could not load orders (${response.statusCode}).";
+        errorMessage =
+            context.l10n.couldNotLoadOrders("${response.statusCode}");
         isLoading = false;
       });
     }
@@ -60,14 +62,14 @@ class _BiteScreenState extends State<BiteScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: const Text('Orders'),
+          title: Text(context.l10n.ordersTitle),
         ),
         body: isLoading
             ? const Center(child: CircularProgressIndicator())
             : RefreshIndicator(
                 onRefresh: fetchOrderData, // Triggers data refresh on pull-down
                 child: orders.isEmpty
-                    ? const Center(child: Text('No orders found'))
+                    ? Center(child: Text(context.l10n.noOrdersFound))
                     : ListView.builder(
                         itemCount: orders.length,
                         itemBuilder: (context, index) {
@@ -75,15 +77,19 @@ class _BiteScreenState extends State<BiteScreen> {
                           return Card(
                             margin: const EdgeInsets.all(10),
                             child: ListTile(
-                              title: Text('Order ID: ${order['id']}'),
+                              title: Text(context.l10n
+                                  .orderIdLabel("${order['id']}")),
                               subtitle: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Status: ${order['status']}'),
-                                  Text('Currency: ${order['currency']}'),
-                                  Text('Total: ${order['total']}'),
-                                  Text(
-                                      'Date Created: ${order['date_created']}'),
+                                  Text(context.l10n
+                                      .statusLabel("${order['status']}")),
+                                  Text(context.l10n
+                                      .currencyLabel("${order['currency']}")),
+                                  Text(context.l10n
+                                      .totalLabel("${order['total']}")),
+                                  Text(context.l10n.dateCreatedLabel(
+                                      "${order['date_created']}")),
                                 ],
                               ),
                             ),

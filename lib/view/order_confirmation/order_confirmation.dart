@@ -23,11 +23,11 @@ class OrderConfirmation extends StatelessWidget {
                   onPressed: () {
                     Get.back();
                   },
-                  icon: const Icon(Icons.arrow_back_ios),
+                  icon: const BackArrowIcon(),
                 ),
-                const Text(
-                  "Order Confirmation",
-                  style: TextStyle(
+                Text(
+                  context.l10n.orderConfirmationTitle,
+                  style: const TextStyle(
                     fontSize: 17,
                   ),
                 ),
@@ -45,18 +45,20 @@ class OrderConfirmation extends StatelessWidget {
                     30.heightBox,
                     Image.asset(confirmation, height: h * 0.3),
                     30.heightBox,
-                    const Center(
+                    Center(
                       child: Text(
-                        "Your Order Is Placed!",
-                        style:
-                            TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                        context.l10n.yourOrderIsPlaced,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.bold),
                       ),
                     ),
-                    const Center(
+                    Center(
                       child: Text(
-                        "You can track your order from the \nhistory screen or click the below button",
-                        style:
-                        TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
+                        context.l10n.orderPlacedBody,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            fontSize: 17, fontWeight: FontWeight.w500),
                       ),
                     ),
                     35.heightBox,
@@ -69,7 +71,7 @@ class OrderConfirmation extends StatelessWidget {
                           } ,
                           color: blueBottom,
                           textColor: whiteColor,
-                          title: "Track My Order"),
+                          title: context.l10n.trackMyOrder),
                     )
                   ],
                 ),

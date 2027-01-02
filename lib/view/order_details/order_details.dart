@@ -30,12 +30,12 @@ class OrderDetails extends StatelessWidget {
                       onPressed: () {
                         Get.back();
                       },
-                      icon: const Icon(Icons.arrow_back_ios),
+                      icon: const BackArrowIcon(),
                     ),
-                    const Text(
+                    Text(
                       //widget.title,
-                      "Order Details",
-                      style: TextStyle(
+                      context.l10n.orderDetailsTitle,
+                      style: const TextStyle(
                         fontSize: 17,
                       ),
                     ),
@@ -58,7 +58,7 @@ class OrderDetails extends StatelessWidget {
                           );
                         } else if (snapshot.data!.docs.isEmpty) {
                           return Center(
-                            child: "No order yet".text.color(bottom).make(),
+                            child: context.l10n.noOrderYet.text.color(bottom).make(),
                           );
                         } else {
                           var data = snapshot.data!.docs;
@@ -79,35 +79,33 @@ class OrderDetails extends StatelessWidget {
                                              data[index]['order_on_delivery']==false &&
                                              data[index]['order_delivered']==false
 
-                                             ? "order Placed":
+                                             ? context.l10n.orderPlacedStatus:
                                          data[index]['order_placed']==true &&
                                              data[index]['order_confirmed']==true &&
                                              data[index]['order_on_delivery']==false &&
                                              data[index]['order_delivered']==false  ?
-                                         "Confirmed" :
+                                         context.l10n.confirmedStatus :
                                          data[index]['order_placed']==true &&
                                              data[index]['order_confirmed']==true &&
                                              data[index]['order_on_delivery']==true &&
                                              data[index]['order_delivered']==false  ?
-                                         "order on delivery" :
+                                         context.l10n.onDeliveryStatus :
                                          data[index]['order_placed']==true &&
                                              data[index]['order_confirmed']==true &&
                                              data[index]['order_on_delivery']==true &&
                                              data[index]['order_delivered']==true ?
-                                         "Order delivered" : "Done"),
+                                         context.l10n.deliveredStatus : context.l10n.doneStatus),
                                         10.heightBox,
                                         Container(
                                           decoration: BoxDecoration(
                                             color: bottom,
                                             borderRadius: BorderRadius.circular(10),
                                           ),
-                                          child: const Padding(
-                                            padding: EdgeInsets.only(
-                                                left: 8.0,
-                                                right: 8.0,
-                                                top: 2.0,
-                                                bottom: 2.0),
-                                            child: Text("Dry clean & iron"),
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 8.0, vertical: 2.0),
+                                            child: Text(context
+                                                .l10n.serviceDryCleaningAndIron),
                                           ),
                                         ),
                                         20.heightBox,
@@ -163,7 +161,7 @@ class OrderDetails extends StatelessWidget {
                                                 crossAxisAlignment:
                                                 CrossAxisAlignment.start,
                                                 children: [
-                                                  const Text("Order Items"),
+                                                  Text(context.l10n.orderItems),
                                                   10.heightBox,
                                                   Row(
                                                     mainAxisAlignment:
@@ -207,7 +205,7 @@ class OrderDetails extends StatelessWidget {
                                                 crossAxisAlignment:
                                                 CrossAxisAlignment.start,
                                                 children: [
-                                                  const Text("Delivery Address"),
+                                                  Text(context.l10n.deliveryAddress),
                                                   10.heightBox,
                                                   Row(
                                                       mainAxisAlignment:
@@ -262,17 +260,19 @@ class OrderDetails extends StatelessWidget {
                                                       MainAxisAlignment
                                                           .spaceBetween,
                                                       children: [
-                                                        const Text("Subtotal"),
-                                                        Text("${data[index]['total_amount']-deliveryFees}  EGP"),
+                                                        Text(context.l10n.subtotal),
+                                                        Text(context.l10n.egpAmount(
+                                                            "${data[index]['total_amount']-deliveryFees}")),
                                                       ]),
                                                   10.heightBox,
-                                                  const Row(
+                                                  Row(
                                                       mainAxisAlignment:
                                                       MainAxisAlignment
                                                           .spaceBetween,
                                                       children: [
-                                                        Text("Delivery"),
-                                                        Text("$deliveryFees EGP"),
+                                                        Text(context.l10n.delivery),
+                                                        Text(context.l10n.egpAmount(
+                                                            "$deliveryFees")),
                                                       ]),
                                                   5.heightBox,
                                                   const Divider(
@@ -285,8 +285,9 @@ class OrderDetails extends StatelessWidget {
                                                       MainAxisAlignment
                                                           .spaceBetween,
                                                       children: [
-                                                        const Text("Total"),
-                                                        Text("${data[index]['total_amount']} EGP"),
+                                                        Text(context.l10n.total),
+                                                        Text(context.l10n.egpAmount(
+                                                            "${data[index]['total_amount']}")),
                                                       ]),
                                                 ],
                                               ),
@@ -307,7 +308,7 @@ class OrderDetails extends StatelessWidget {
                                             },
                                             color: mainColor,
                                             textColor: whiteColor,
-                                            title: "Track Your Order",
+                                            title: context.l10n.trackYourOrder,
                                           ),
                                         )
                                       ],

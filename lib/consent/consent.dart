@@ -17,4 +17,7 @@ export 'package:youmeya/view/home_secreen/widget/home_widget.dart';
 export 'package:flutter_rating_bar/flutter_rating_bar.dart';
 export 'package:gsheets/gsheets.dart';
 export 'google_sheet.dart';
+export 'package:youmeya/l10n/l10n.dart';
+export 'package:youmeya/l10n/service_names.dart';
+export 'package:youmeya/widgets/directional_icons.dart';
 export 'package:connectivity_plus/connectivity_plus.dart';

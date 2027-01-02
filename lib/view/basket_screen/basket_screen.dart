@@ -47,9 +47,9 @@ class _BasketScreenState extends State<BasketScreen>
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text(""),
-                  const Text(
-                    "Basket",
-                    style: TextStyle(
+                  Text(
+                    context.l10n.basketTitle,
+                    style: const TextStyle(
                       fontSize: 17,
                     ),
                   ),
@@ -70,16 +70,10 @@ class _BasketScreenState extends State<BasketScreen>
                         color: mainColor,
                         borderRadius: BorderRadius.circular(15),
                       ),
-                      tabs: const [
-                        Tab(
-                          text: 'Top',
-                        ),
-                        Tab(
-                          text: 'Bottoms',
-                        ),
-                        Tab(
-                          text: 'Formal',
-                        )
+                      tabs: [
+                        Tab(text: context.l10n.tabTop),
+                        Tab(text: context.l10n.tabBottoms),
+                        Tab(text: context.l10n.tabFormal),
                       ],
                       controller: _tabController,
                       indicatorSize: TabBarIndicatorSize.tab,
@@ -102,7 +96,7 @@ class _BasketScreenState extends State<BasketScreen>
                                 );
                               } else if (snapshot.data!.docs.isEmpty) {
                                 return Center(
-                                  child: "Tops Basket is Empty"
+                                  child: context.l10n.topsBasketEmpty
                                       .text
                                       .color(bottom)
                                       .make(),
@@ -117,9 +111,10 @@ class _BasketScreenState extends State<BasketScreen>
                                   data.length,
                                   (index) => basketCard(
                                     name: data[index]['name'],
-                                    price:
-                                        "${int.parse(data[index]['p_price'])}  EGP",
-                                    total: "${data[index]['price']} EGP",
+                                    price: context.l10n.egpAmount(
+                                        "${int.parse(data[index]['p_price'])}"),
+                                    total: context.l10n.egpAmount(
+                                        "${data[index]['price']}"),
                                     img: data[index]['img'],
                                     onTap: () {
                                       controllerQ.increaseTheItem(
@@ -155,7 +150,7 @@ class _BasketScreenState extends State<BasketScreen>
                                 );
                               } else if (snapshot.data!.docs.isEmpty) {
                                 return Center(
-                                  child: "Bottoms Basket is Empty"
+                                  child: context.l10n.bottomsBasketEmpty
                                       .text
                                       .color(bottom)
                                       .make(),
@@ -171,9 +166,10 @@ class _BasketScreenState extends State<BasketScreen>
                                   (index) => basketCard(
                                     name: data[index]['name'],
                                     img: data[index]['img'],
-                                    price:
-                                        "${int.parse(data[index]['p_price'])}  EGP",
-                                    total: "${data[index]['price']} EGP",
+                                    price: context.l10n.egpAmount(
+                                        "${int.parse(data[index]['p_price'])}"),
+                                    total: context.l10n.egpAmount(
+                                        "${data[index]['price']}"),
                                     onTap: () {
                                       controllerQ.increaseTheItem(
                                           name: data[index]['name'],
@@ -208,7 +204,7 @@ class _BasketScreenState extends State<BasketScreen>
                                 );
                               } else if (snapshot.data!.docs.isEmpty) {
                                 return Center(
-                                  child: "Formal Basket is Empty"
+                                  child: context.l10n.formalBasketEmpty
                                       .text
                                       .color(bottom)
                                       .make(),
@@ -224,9 +220,10 @@ class _BasketScreenState extends State<BasketScreen>
                                   (index) => basketCard(
                                     img: data[index]['img'],
                                     name: data[index]['name'],
-                                    price:
-                                        "${int.parse(data[index]['p_price'])}  EGP",
-                                    total: "${data[index]['price']} EGP",
+                                    price: context.l10n.egpAmount(
+                                        "${int.parse(data[index]['p_price'])}"),
+                                    total: context.l10n.egpAmount(
+                                        "${data[index]['price']}"),
                                     onTap: () {
                                       controllerQ.increaseTheItem(
                                           name: data[index]['name'],
@@ -268,24 +265,24 @@ class _BasketScreenState extends State<BasketScreen>
                               },
                               style: ElevatedButton.styleFrom(
                                   backgroundColor: mainColor),
-                              child: const Row(
+                              child: Row(
                                 mainAxisAlignment:
                                 MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    "No Order Yet",
-                                    style: TextStyle(color: whiteColor),
+                                    context.l10n.noOrderYetBasket,
+                                    style: const TextStyle(color: whiteColor),
                                   ),
                                   Column(
                                     children: [
                                       Text(
-                                        "0 EGP",
+                                        context.l10n.egpAmount("0"),
                                         style:
-                                        TextStyle(color: whiteColor),
+                                        const TextStyle(color: whiteColor),
                                       ),
                                       Text(
-                                        "Delivery Fees",
-                                        style: TextStyle(
+                                        context.l10n.deliveryFeesLabel,
+                                        style: const TextStyle(
                                             fontSize: 9, color: whiteColor),
                                       ),
                                     ],
@@ -308,20 +305,21 @@ class _BasketScreenState extends State<BasketScreen>
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  const Text(
-                                    "Go to Check out",
-                                    style: TextStyle(color: whiteColor),
+                                  Text(
+                                    context.l10n.goToCheckout,
+                                    style: const TextStyle(color: whiteColor),
                                   ),
                                   Column(
                                     children: [
                                       Text(
-                                        "${controller.totalP} EGP",
+                                        context.l10n
+                                            .egpAmount("${controller.totalP}"),
                                         style:
                                             const TextStyle(color: whiteColor),
                                       ),
-                                      const Text(
-                                        "Delivery Fees",
-                                        style: TextStyle(
+                                      Text(
+                                        context.l10n.deliveryFeesLabel,
+                                        style: const TextStyle(
                                             fontSize: 9, color: whiteColor),
                                       ),
                                     ],

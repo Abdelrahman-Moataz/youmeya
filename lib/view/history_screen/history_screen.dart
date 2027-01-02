@@ -29,9 +29,9 @@ class HistoryScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text(""),
-                  const Text(
-                    "History",
-                    style: TextStyle(
+                  Text(
+                    context.l10n.historyTitle,
+                    style: const TextStyle(
                       fontSize: 17,
                     ),
                   ),
@@ -53,7 +53,7 @@ class HistoryScreen extends StatelessWidget {
                       );
                     } else if (snapshot.data!.docs.isEmpty) {
                       return Center(
-                        child: "No order yet".text.color(bottom).make(),
+                        child: context.l10n.noOrderYet.text.color(bottom).make(),
                       );
                     } else {
                       var data = snapshot.data!.docs;
@@ -78,22 +78,22 @@ class HistoryScreen extends StatelessWidget {
                                 data[index]['order_on_delivery']==false &&
                                 data[index]['order_delivered']==false
 
-                                ? "order Placed":
+                                ? context.l10n.orderPlacedStatus:
                             data[index]['order_placed']==true &&
                                 data[index]['order_confirmed']==true &&
                                 data[index]['order_on_delivery']==false &&
                                 data[index]['order_delivered']==false  ?
-                                "Confirmed" :
+                                context.l10n.confirmedStatus :
                             data[index]['order_placed']==true &&
                                 data[index]['order_confirmed']==true &&
                                 data[index]['order_on_delivery']==true &&
                                 data[index]['order_delivered']==false  ?
-                                "order on delivery" :
+                                context.l10n.onDeliveryStatus :
                             data[index]['order_placed']==true &&
                                 data[index]['order_confirmed']==true &&
                                 data[index]['order_on_delivery']==true &&
                                 data[index]['order_delivered']==true ?
-                                "Order delivered" : "Done"
+                                context.l10n.deliveredStatus : context.l10n.doneStatus
                             ,
                             OrderNumber: data[index]['order_code'],
                             context1: context,

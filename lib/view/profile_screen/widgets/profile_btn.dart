@@ -12,8 +12,13 @@ Widget profileBtn({Function()? onTap, String? title, IconData? icon}) {
           foregroundColor: Colors.grey[200],
           child: Icon(icon),
         ),
-        Text(title!),
-        const Icon(Icons.arrow_forward_ios),
+        Expanded(
+          child: Text(
+            title!,
+            textAlign: TextAlign.start,
+          ),
+        ),
+        const ForwardChevronIcon(),
       ],
     ),
   );

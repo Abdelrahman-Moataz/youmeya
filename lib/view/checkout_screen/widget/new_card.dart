@@ -1,6 +1,7 @@
 import 'package:youmeya/consent/consent.dart';
 
-Widget newCard({context1, context2}) {
+Widget newCard(
+    {required BuildContext context1, required BuildContext context2}) {
   final w = MediaQuery.of(context1).size.width;
   final h = MediaQuery.of(context2).size.height;
   return Column(
@@ -19,13 +20,13 @@ Widget newCard({context1, context2}) {
               topLeft: Radius.circular(30),
               topRight: Radius.circular(30),
             )),
-        child: const Align(
-          alignment: Alignment.centerLeft,
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
           child: Padding(
-            padding: EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(8.0),
             child: Text(
-              "Order details",
-              style: TextStyle(
+              context1.l10n.orderDetailsTitle,
+              style: const TextStyle(
                   fontSize: 18, color: whiteColor, fontWeight: FontWeight.bold),
             ),
           ),
@@ -52,28 +53,28 @@ Widget newCard({context1, context2}) {
             children: [
               Row(
                 children: [
-                  const Text(
-                    "Service:",
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                  Text(
+                    context1.l10n.serviceLabel,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   SizedBox(
                     width: w * 0.37,
                   ),
-                  const Text(
-                    "Dry Clean & Iron",
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                  Text(
+                    localizedServiceName(context1.l10n, 'Dry Clean & Iron'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ],
               ),
               Row(
                 children: [
-                  const Text("Number of items:",
-                      style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text(context1.l10n.numberOfItemsLabel,
+                      style: const TextStyle(fontWeight: FontWeight.bold)),
                   SizedBox(
                     width: w * 0.22,
                   ),
-                  const Text("1 items",
-                      style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text(context1.l10n.numberOfItems(1),
+                      style: const TextStyle(fontWeight: FontWeight.bold)),
                 ],
               ),
             ],

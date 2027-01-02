@@ -21,14 +21,11 @@ class EditeProfileEmail extends StatelessWidget {
                       onPressed: () {
                         Get.back();
                       },
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_outlined,
-                        color: borderColor,
-                      ),
+                      icon: const BackArrowIcon(color: borderColor),
                     ),
-                    const Text(
-                      "Edite my Email",
-                      style: TextStyle(
+                    Text(
+                      context.l10n.editMyEmail,
+                      style: const TextStyle(
                         color: borderColor,
                         fontSize: 16,
                       ),
@@ -48,8 +45,8 @@ class EditeProfileEmail extends StatelessWidget {
 
                       40.heightBox,
                       customTextField(
-                          title: "Email",
-                          hint: "Email",
+                          title: context.l10n.labelEmail,
+                          hint: context.l10n.labelEmail,
                           isPass: false,
                           controller: controller.emailController),
 
@@ -71,12 +68,12 @@ class EditeProfileEmail extends StatelessWidget {
                                   email: controller.emailController.text,
 
                                 );
-                                VxToast.show(context, msg: "Updated");
+                                VxToast.show(context, msg: context.l10n.updated);
                                 Get.back();
                                                             },
                               color: mainColor,
                               textColor: whiteColor,
-                              title: "save")),
+                              title: context.l10n.save)),
                     ],
                   ),
                 ),

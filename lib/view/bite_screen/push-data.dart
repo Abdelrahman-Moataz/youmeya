@@ -46,12 +46,12 @@ class _SubmitDataPageState extends State<SubmitDataPage> {
       print("Data successfully added to Firebase");
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Data submitted successfully!")),
+        SnackBar(content: Text(context.l10n.dataSubmitted)),
       );
     } catch (error) {
       print("Error submitting data: $error");
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Failed to submit data")),
+        SnackBar(content: Text(context.l10n.dataSubmitFailed)),
       );
     } finally {
       setState(() {
@@ -64,7 +64,7 @@ class _SubmitDataPageState extends State<SubmitDataPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Submit Data"),
+        title: Text(context.l10n.submitDataTitle),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -73,35 +73,41 @@ class _SubmitDataPageState extends State<SubmitDataPage> {
           child: ListView( // Wrap everything in a ListView for scrollability
             children: [
               TextFormField(
-                decoration: InputDecoration(labelText: 'Name'),
+                decoration:
+                    InputDecoration(labelText: context.l10n.labelName),
                 onSaved: (value) => name = value ?? '',
                 validator: (value) => value!.isEmpty ? 'Enter a name' : null,
               ),
               TextFormField(
-                decoration: InputDecoration(labelText: 'Service'),
+                decoration:
+                    InputDecoration(labelText: context.l10n.serviceLabel),
                 onSaved: (value) => service = value ?? '',
                 validator: (value) => value!.isEmpty ? 'Enter a service' : null,
               ),
               TextFormField(
-                decoration: InputDecoration(labelText: 'How many people'),
+                decoration:
+                    InputDecoration(labelText: context.l10n.howManyPeople),
                 keyboardType: TextInputType.number,
                 onSaved: (value) => people = int.tryParse(value!) ?? 1,
                 validator: (value) => value!.isEmpty ? 'Enter number of people' : null,
               ),
               TextFormField(
-                decoration: InputDecoration(labelText: 'Fees in LE'),
+                decoration:
+                    InputDecoration(labelText: context.l10n.feesInLE),
                 keyboardType: TextInputType.number,
                 onSaved: (value) => fees = double.tryParse(value!) ?? 0.0,
                 validator: (value) => value!.isEmpty ? 'Enter fees' : null,
               ),
               TextFormField(
-                decoration: InputDecoration(labelText: 'Phone Number'),
+                decoration:
+                    InputDecoration(labelText: context.l10n.phoneNumber),
                 keyboardType: TextInputType.phone,
                 onSaved: (value) => phone = value ?? '',
                 validator: (value) => value!.isEmpty ? 'Enter phone number' : null,
               ),
               TextFormField(
-                decoration: InputDecoration(labelText: 'Flat Number'),
+                decoration:
+                    InputDecoration(labelText: context.l10n.flatNumber),
                 onSaved: (value) => flatNumber = value ?? '',
                 validator: (value) => value!.isEmpty ? 'Enter flat number' : null,
               ),
@@ -120,7 +126,7 @@ class _SubmitDataPageState extends State<SubmitDataPage> {
                     ? CircularProgressIndicator(
                   color: Colors.white,
                 )
-                    : Text("Submit"),
+                    : Text(context.l10n.submit),
               ),
             ],
           ),

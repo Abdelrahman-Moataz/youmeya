@@ -17,10 +17,10 @@ class SthWentWrongScreen extends StatelessWidget {
           20.heightBox,
           
           
-          const Text(
-            "Oops, your connection seems off... \nKeep Calm, light a fire and click the below button",
+          Text(
+            context.l10n.somethingWrongBody,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               color: fontGrey,
               fontSize: 18,
               fontWeight: FontWeight.w400,
@@ -33,7 +33,7 @@ class SthWentWrongScreen extends StatelessWidget {
                     },
                     color: mainColor,
                     textColor: whiteColor,
-                    title: "Drive me home"),
+                    title: context.l10n.driveMeHome),
                   
         ],
       ),

@@ -20,14 +20,11 @@ class EditeProfileName extends StatelessWidget {
                   onPressed: () {
                     Get.back();
                   },
-                  icon: const Icon(
-                    Icons.arrow_back_ios_new_outlined,
-                    color: borderColor,
-                  ),
+                  icon: const BackArrowIcon(color: borderColor),
                 ),
-                const Text(
-                  "Edit my Name",
-                  style: TextStyle(
+                Text(
+                  context.l10n.editMyName,
+                  style: const TextStyle(
                     color: borderColor,
                     fontSize: 16,
                   ),
@@ -47,8 +44,8 @@ class EditeProfileName extends StatelessWidget {
 
                   40.heightBox,
                   customTextField(
-                      title: "Name",
-                      hint: "Name",
+                      title: context.l10n.labelName,
+                      hint: context.l10n.labelName,
                       isPass: false,
                       controller: controller.nameController),
               
@@ -67,12 +64,12 @@ class EditeProfileName extends StatelessWidget {
                             await controller.updateProfileName(
                               name: controller.nameController.text,
                             );
-                            VxToast.show(context, msg: "Updated");
+                            VxToast.show(context, msg: context.l10n.updated);
                             Get.back();
                                                     },
                           color: mainColor,
                           textColor: whiteColor,
-                          title: "save")),
+                          title: context.l10n.save)),
                 ],
               ),
             ),

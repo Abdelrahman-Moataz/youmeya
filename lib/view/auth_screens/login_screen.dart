@@ -44,7 +44,7 @@ class _LogInScreenState extends State<LogInScreen> {
                         width: 68,
                       ),
                       10.heightBox,
-                      login.text
+                      context.l10n.login.text
                           .fontFamily(medium)
                           .center
                           .black
@@ -52,14 +52,14 @@ class _LogInScreenState extends State<LogInScreen> {
                           .make(),
                       20.heightBox,
                       customTextField(
-                        hint: emailHint,
-                        title: email,
+                        hint: context.l10n.emailHint,
+                        title: context.l10n.emailAddress,
                         isPass: false,
                         controller: controller.emailController,
                       ),
                       customTextField(
                           hint: passwordHint,
-                          title: password,
+                          title: context.l10n.password,
                           isPass: true,
                           controller: controller.passwordController),
 
@@ -89,7 +89,7 @@ class _LogInScreenState extends State<LogInScreen> {
                                     passwordController: controller.passwordController)
                                     .then((value) {
                                   if (value != null) {
-                                    VxToast.show(context, msg: loggedIn);
+                                    VxToast.show(context, msg: context.l10n.loggedIn);
                                     controller.passwordController.clear();
                                     controller.emailController.clear();
                                     controller.isLoading(false);
@@ -101,15 +101,15 @@ class _LogInScreenState extends State<LogInScreen> {
                               },
                               color: mainColor,
                               textColor: whiteColor,
-                              title: login),
+                              title: context.l10n.login),
                       15.heightBox,
                       Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: TextButton(
                           onPressed: () {
                             Get.to(() => const SignUpScreen());
                           },
-                          child: createNewAccount.text
+                          child: context.l10n.createNewAccountLink.text
                               .size(10.0)
                               .color(fontGrey)
                               .make(),

@@ -45,7 +45,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     physics: const NeverScrollableScrollPhysics(),
                     children: [
                       20.heightBox,
-                      signup.text
+                      context.l10n.signUpTitle.text
                           .fontFamily(medium)
                           .center
                           .black
@@ -59,7 +59,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         controller: controller.emailController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your name';
+                            return context.l10n.enterName;
                           }
                           return null;
                         },
@@ -71,7 +71,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         controller: controller.passwordController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your password';
+                            return context.l10n.enterPassword;
                           }
                           return null;
                         },
@@ -83,10 +83,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         controller: controller.passwordRetypeController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please confirm your password';
+                            return context.l10n.confirmPasswordPrompt;
                           }
                           if (value != controller.passwordController.text) {
-                            return 'Passwords do not match';
+                            return context.l10n.errorPasswordsDoNotMatch;
                           }
                           return null;
                         },
@@ -101,7 +101,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       )
                           :
                       ourButton(
-                        title: createAccount,
+                        title: context.l10n.createAccount,
                         textColor: fontColor,
                         color: mainColor,
                         onPress: () async{
@@ -120,7 +120,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   email: controller.emailController.text,
                                 );
                               }).then((value) {
-                                VxToast.show(context, msg: loggedIn);
+                                VxToast.show(context, msg: context.l10n.loggedIn);
                                 controller.isLoading(false);
                                 controller.passwordController.clear();
                                 controller.emailController.clear();
@@ -137,12 +137,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       15.heightBox,
                       Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: TextButton(
                           onPressed: () {
                             Get.to(() => const LogInScreen(),transition: Transition.fade);
                           },
-                          child: alreadyHaveAnAccount.text
+                          child: context.l10n.alreadyHaveAccountLink.text
                               .size(14.0)
                               .color(fontGrey)
                               .make(),

@@ -21,10 +21,10 @@ Widget ratingWidget({double? rating,String? orderNum, required Function() onTap}
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    "Order Rating",
+                  Text(
+                    Get.context!.l10n.orderRating,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 22,
                         fontFamily: medium,
                         fontWeight: FontWeight.bold),
@@ -39,10 +39,10 @@ Widget ratingWidget({double? rating,String? orderNum, required Function() onTap}
                       Column(
                         children: [
                           Text(
-                            homeTitle[1],
+                            localizedServiceName(Get.context!.l10n, homeTitle[1]),
                           ),
                           Text(
-                            "Order #$orderNum",
+                            Get.context!.l10n.orderNum("$orderNum"),
                           ),
                         ],
                       ),
@@ -68,9 +68,9 @@ Widget ratingWidget({double? rating,String? orderNum, required Function() onTap}
                   10.heightBox,
                   customTextField(
                     controller: Get.put(CartController()).reviewController,
-                    hint: "Write a review",
+                    hint: Get.context!.l10n.writeReview,
                     mLine: 3,
-                    title: "Review",
+                    title: Get.context!.l10n.review,
                     isPass: false,
                   ),
                   10.heightBox,
@@ -78,7 +78,7 @@ Widget ratingWidget({double? rating,String? orderNum, required Function() onTap}
                       onPress: onTap,
                       color: mainColor,
                       textColor: whiteColor,
-                      title: "Submit")
+                      title: Get.context!.l10n.submit)
                 ],
               ),
             ),

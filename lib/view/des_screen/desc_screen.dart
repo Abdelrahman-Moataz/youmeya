@@ -33,10 +33,7 @@ class DescriptionScreen extends StatelessWidget {
                         onPressed: () {
                           Get.back();
                         },
-                        icon: const Icon(
-                          Icons.arrow_back_ios,
-                          size: 29,
-                        ),
+                        icon: const BackArrowIcon(size: 29),
                       ),
                     ],
                   ),
@@ -54,15 +51,15 @@ class DescriptionScreen extends StatelessWidget {
                   ),
                   5.heightBox,
 
-                  title!.text.size(20.0).make(),
+                  localizedServiceName(context.l10n, title).text.size(20.0).make(),
                   5.heightBox,
                   Text("⭐⭐⭐⭐⭐",style: TextStyle(fontSize: 20),),
                   5.heightBox,
-                  Text("Starts from 300EGP",style: TextStyle(fontSize: 15),),
+                  Text(context.l10n.startsFrom("300"),style: TextStyle(fontSize: 15),),
                   5.heightBox,
-                  Text("Description",style: TextStyle(fontSize: 18),),
+                  Text(context.l10n.descriptionLabel,style: TextStyle(fontSize: 18),),
                   5.heightBox,
-                  Text(description,style: TextStyle(fontSize: 15),),
+                  Text(context.l10n.serviceDescription,style: TextStyle(fontSize: 15),),
 
                   30.heightBox,
 
@@ -74,7 +71,7 @@ class DescriptionScreen extends StatelessWidget {
                       },
                       color: mainColor,
                       textColor: fontColor,
-                      title: "Book Now"),
+                      title: context.l10n.bookNow),
 
                   10.heightBox,
 

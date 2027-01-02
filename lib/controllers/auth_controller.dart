@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:youmeya/consent/consent.dart';
+import 'package:youmeya/l10n/auth_errors.dart';
 
 class AuthController extends GetxController {
   var isLoading = false.obs;
@@ -44,13 +45,13 @@ class AuthController extends GetxController {
       String errorMessage;
       switch (e.code) {
         case 'user-not-found':
-          errorMessage = 'No user found for that email.';
+          errorMessage = context.l10n.errorNoUser;
           break;
         case 'wrong-password':
-          errorMessage = 'Wrong password provided for that user.';
+          errorMessage = context.l10n.errorWrongPassword;
           break;
         default:
-          errorMessage = e.message ?? 'An error occurred';
+          errorMessage = authErrorText(context.l10n, e.code);
       }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -132,7 +133,7 @@ class AuthController extends GetxController {
     } on FirebaseAuthException catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(e.message ?? 'An error occurred'),
+          content: Text(authErrorText(context.l10n, e.code)),
           backgroundColor: Colors.red,
         ),
       );
@@ -225,14 +226,14 @@ class AuthController extends GetxController {
         await FirebaseAuth.instance.signOut();
         await clearAppData();
          ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Signed out successfully."),
+          SnackBar(
+            content: Text(context.l10n.signedOut),
           ),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("No user is currently signed in."),
+          SnackBar(
+            content: Text(context.l10n.errorNotSignedIn),
           ),
         );
       }

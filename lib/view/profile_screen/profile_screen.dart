@@ -8,6 +8,7 @@ import 'package:youmeya/view/saved_addresses/saved_addresses_screen.dart';
 import '../../controllers/profile_controller.dart';
 import '../../services/firestore_services.dart';
 import 'anout_page_screen.dart';
+import 'widgets/language_sheet.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -43,9 +44,9 @@ class ProfileScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(18.0),
                       child: Column(
                         children: [
-                          const Text(
-                            "My Profile",
-                            style: TextStyle(
+                          Text(
+                            context.l10n.myProfile,
+                            style: const TextStyle(
                               color: Color(0xFF181D27),
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
@@ -70,7 +71,7 @@ class ProfileScreen extends StatelessWidget {
                                             CrossAxisAlignment.center,
                                         children: [
                                           Text(
-                                            "Name: ${data['name']}",
+                                            context.l10n.nameValue("${data['name']}"),
                                             style: const TextStyle(
                                               color: Colors.black,
                                               fontSize: 19,
@@ -80,7 +81,8 @@ class ProfileScreen extends StatelessWidget {
                                           ),
                                           5.heightBox,
                                           Text(
-                                            "Phone Number: +2 ${data['phone_number']}",
+                                            context.l10n
+                                                .phoneValue("${data['phone_number']}"),
                                             style: const TextStyle(
                                               color: Color.fromARGB(
                                                   255, 102, 102, 102),
@@ -116,7 +118,7 @@ class ProfileScreen extends StatelessWidget {
                                   onTap: () {
                                     Get.to(() => const ViewProfileInfo());
                                   },
-                                  title: "Update Account Information",
+                                  title: context.l10n.updateAccountInfo,
                                   icon: Icons.person_2_outlined,
                                 ),
                                 20.heightBox,
@@ -124,16 +126,12 @@ class ProfileScreen extends StatelessWidget {
                                     onTap: () {
                                       Get.to(() => const savedAddresses());
                                     },
-                                    title: "Saved Addresses",
+                                    title: context.l10n.savedAddressesTitle,
                                     icon: Icons.location_on),
                                 20.heightBox,
                                 profileBtn(
-                                    onTap: () async {
-                                      // await Get.put(AuthController())
-                                      //     .signOutMethod(context);
-                                      // Get.offAll(() => const LogInScreen());
-                                    },
-                                    title: "Change Language",
+                                    onTap: () => showLanguageSheet(context),
+                                    title: context.l10n.changeLanguage,
                                     icon: Icons.language),
                                 20.heightBox,
                                 profileBtn(
@@ -141,14 +139,14 @@ class ProfileScreen extends StatelessWidget {
                                       //Get.to(()=>const BookingScreen());
                                       //Get.to(() => const SthWentWrongScreen());
                                     },
-                                    title: "FAQ",
+                                    title: context.l10n.faq,
                                     icon: Icons.question_mark_sharp),
                                 20.heightBox,
                                 profileBtn(
                                     onTap: () {
                                       Get.to(()=>const AboutPage());
                                     },
-                                    title: "About",
+                                    title: context.l10n.about,
                                     icon: Icons.info),
                                 20.heightBox,
                                 profileBtn(
@@ -159,7 +157,7 @@ class ProfileScreen extends StatelessWidget {
                                     Get.offAll(() => const LogInScreen());
 
                                   },
-                                  title: "Signout",
+                                  title: context.l10n.signOut,
                                   icon: Icons.output,
                                 ),
                               ],

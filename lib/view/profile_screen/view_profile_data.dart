@@ -16,9 +16,9 @@ class ViewProfileInfo extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
-          title: const Text(
-            "Profile Data",
-            style: TextStyle(fontSize: 15),
+          title: Text(
+            context.l10n.profileData,
+            style: const TextStyle(fontSize: 15),
           ),
           centerTitle: true,
         ),
@@ -40,34 +40,34 @@ class ViewProfileInfo extends StatelessWidget {
                     children: [
                       50.heightBox,
                       profileEdite(
-                        name: "Name",
+                        name: context.l10n.labelName,
                         onTap: () {
                           Get.to(() => const EditeProfileName());
                         },
                         title:
-                            "${data['name'] == '' ? "Not available" : data['name']}",
+                            "${data['name'] == '' ? context.l10n.notAvailable : data['name']}",
                       ),
                       10.heightBox,
                       profileEdite(
-                        name: "Email",
+                        name: context.l10n.labelEmail,
                         onTap: () {
                           Get.to(() => const EditeProfileEmail());
                         },
                         title:
-                            "${data['email'] == '' ? "Not available" : data['email']}",
+                            "${data['email'] == '' ? context.l10n.notAvailable : data['email']}",
                       ),
                       10.heightBox,
                       profileEdite(
-                        name: "Phone",
+                        name: context.l10n.labelPhone,
                         onTap: () {
                           Get.to(() => const EditeProfilePhone());
                         },
                         title:
-                            "${data['phone_number'] == '' ? "Not available" : data['phone_number']}",
+                            "${data['phone_number'] == '' ? context.l10n.notAvailable : data['phone_number']}",
                       ),
                       10.heightBox,
                       profileEdite(
-                        name: "Password",
+                        name: context.l10n.labelPassword,
                         onTap: () {
                           Get.to(() => const EditeProfilePassword());
                         },

@@ -16,9 +16,9 @@ class OrderStatus extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.white,
-          title: const Text(
-            "Order Status",
-            style: TextStyle(fontSize: 15),
+          title: Text(
+            context.l10n.orderStatusTitle,
+            style: const TextStyle(fontSize: 15),
           ),
           centerTitle: true,
           elevation: 0,
@@ -40,7 +40,7 @@ class OrderStatus extends StatelessWidget {
                       );
                     } else if (snapshot.data!.docs.isEmpty) {
                       return Center(
-                        child: "No order yet".text.color(bottom).make(),
+                        child: context.l10n.noOrderYet.text.color(bottom).make(),
                       );
                     } else {
                       var data = snapshot.data!.docs;
@@ -48,7 +48,7 @@ class OrderStatus extends StatelessWidget {
 
                       // Map to store widgets for each state
                       final Map<String, Widget> steps = {
-                        "Order Placed": const Card(
+                        "Order Placed": Card(
                           elevation: 2,
                           child: Column(
                             children: [
@@ -59,8 +59,8 @@ class OrderStatus extends StatelessWidget {
                                   size: 20,
                                 ),
                                 title: Text(
-                                  "Received",
-                                  style: TextStyle(
+                                  context.l10n.stepReceived,
+                                  style: const TextStyle(
                                     fontSize: 15,
                                   ),
                                 ),
@@ -69,7 +69,7 @@ class OrderStatus extends StatelessWidget {
                             ],
                           ),
                         ),
-                        "order_confirmed": const Card(
+                        "order_confirmed": Card(
                           elevation: 2,
                           child: Column(
                             children: [
@@ -80,15 +80,15 @@ class OrderStatus extends StatelessWidget {
                                   size: 20,
                                 ),
                                 title: Text(
-                                  "Magic Happening",
-                                  style: TextStyle(fontSize: 15),
+                                  context.l10n.stepMagic,
+                                  style: const TextStyle(fontSize: 15),
                                 ),
                                 //trailing: Text("15/5/2025 10:33 PM"),
                               ),
                             ],
                           ),
                         ),
-                        "order_on_delivery": const Card(
+                        "order_on_delivery": Card(
                           elevation: 2,
                           child: Column(
                             children: [
@@ -99,8 +99,8 @@ class OrderStatus extends StatelessWidget {
                                   size: 20,
                                 ),
                                 title: Text(
-                                  "Done",
-                                  style: TextStyle(
+                                  context.l10n.stepDone,
+                                  style: const TextStyle(
                                     fontSize: 15,
                                   ),
                                 ),
@@ -109,7 +109,7 @@ class OrderStatus extends StatelessWidget {
                             ],
                           ),
                         ),
-                        "order_delivered": const Card(
+                        "order_delivered": Card(
                           elevation: 2,
                           child: Column(
                             children: [
@@ -120,8 +120,8 @@ class OrderStatus extends StatelessWidget {
                                   size: 20,
                                 ),
                                 title: Text(
-                                  "Delivered",
-                                  style: TextStyle(
+                                  context.l10n.stepDelivered,
+                                  style: const TextStyle(
                                     fontSize: 15,
                                   ),
                                 ),
@@ -153,22 +153,22 @@ class OrderStatus extends StatelessWidget {
                                 data[index]['order_on_delivery']==false &&
                                 data[index]['order_delivered']==false
 
-                                ? "order Placed":
+                                ? context.l10n.orderPlacedStatus:
                             data[index]['order_placed']==true &&
                                 data[index]['order_confirmed']==true &&
                                 data[index]['order_on_delivery']==false &&
                                 data[index]['order_delivered']==false  ?
-                            "Confirmed" :
+                            context.l10n.confirmedStatus :
                             data[index]['order_placed']==true &&
                                 data[index]['order_confirmed']==true &&
                                 data[index]['order_on_delivery']==true &&
                                 data[index]['order_delivered']==false  ?
-                            "order on delivery" :
+                            context.l10n.onDeliveryStatus :
                             data[index]['order_placed']==true &&
                                 data[index]['order_confirmed']==true &&
                                 data[index]['order_on_delivery']==true &&
                                 data[index]['order_delivered']==true ?
-                            "Order delivered" : "Done"),
+                            context.l10n.deliveredStatus : context.l10n.doneStatus),
                               const SizedBox(height: 10),
                               SizedBox(
                                 height: h * 0.6,
@@ -226,7 +226,7 @@ class OrderStatus extends StatelessWidget {
                                   foregroundColor: Colors.white,
                                   minimumSize: Size(w * 0.3, 40),
                                 ),
-                                child: const Text("Support"),
+                                child: Text(context.l10n.support),
                               ),
                             ],
                           ),

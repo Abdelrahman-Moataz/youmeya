@@ -1,12 +1,22 @@
+import 'package:intl/intl.dart';
 import 'package:youmeya/consent/consent.dart';
 import 'package:youmeya/view/history_screen/history_widget/rating_widget.dart';
 
 
-Widget CardWidget({String? orderStatus,double?
-rating,required Function() onpress,String?
-OrderNumber,String? number,context1, context2, Timestamp? date,Function()? onTap}) {
+Widget CardWidget(
+    {String? orderStatus,
+    double? rating,
+    required Function() onpress,
+    String? OrderNumber,
+    String? number,
+    required BuildContext context1,
+    required BuildContext context2,
+    Timestamp? date,
+    Function()? onTap}) {
   final w = MediaQuery.of(context1).size.width;
   final h = MediaQuery.of(context2).size.height;
+  final dateTime = date?.toDate() ?? DateTime.now();
+  final dateLocale = Localizations.localeOf(context1).toString();
   return SizedBox(
     height: h * 0.21,
     width: w,
@@ -38,9 +48,9 @@ OrderNumber,String? number,context1, context2, Timestamp? date,Function()? onTap
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text(
-                          "Dry Clean & Iron",
-                          style: TextStyle(
+                        Text(
+                          localizedServiceName(context1.l10n, 'Dry Clean & Iron'),
+                          style: const TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.normal,
                               fontFamily: interThin,
@@ -55,7 +65,7 @@ OrderNumber,String? number,context1, context2, Timestamp? date,Function()? onTap
                             )),
                         (h * 0.005).heightBox,
                          Text(
-                          "Order num: #$OrderNumber",
+                          context1.l10n.orderNum("$OrderNumber"),
                           style: const TextStyle(
                             fontSize: 10,
                             fontFamily: interThin,
@@ -80,10 +90,10 @@ OrderNumber,String? number,context1, context2, Timestamp? date,Function()? onTap
                                 color: Colors.blue,
                                 borderRadius: BorderRadius.circular(30),
                               ),
-                              child: const Center(
+                              child: Center(
                                 child: Text(
-                                  "Details",
-                                  style: TextStyle(
+                                  context1.l10n.details,
+                                  style: const TextStyle(
                                     color: whiteColor,
                                     fontFamily: interThin,
                                   ),
@@ -114,10 +124,10 @@ OrderNumber,String? number,context1, context2, Timestamp? date,Function()? onTap
                                 color: whiteColor,
                                 borderRadius: BorderRadius.circular(30),
                               ),
-                              child: const Center(
+                              child: Center(
                                 child: Text(
-                                  "Review",
-                                  style: TextStyle(
+                                  context1.l10n.review,
+                                  style: const TextStyle(
                                     color: Colors.blue,
                                     fontFamily: interThin,
                                   ),
@@ -140,16 +150,15 @@ OrderNumber,String? number,context1, context2, Timestamp? date,Function()? onTap
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                    Text(
-                    "Number Of Items: $number",
+                    context1.l10n.numberOfItems(int.tryParse(number ?? '0') ?? 0),
                     style:const  TextStyle(
                         fontSize: 10,
                         fontFamily: interThin,
                         fontWeight: FontWeight.w400),
                   ),
                   Text(
-                      "${date!.toDate().day}/${date.toDate().month}/${date.toDate().year}" "  "
-                          "${(date.toDate().hour > 12 ? date.toDate().hour - 12 : date.toDate().hour)}:${date.toDate().minute.toString().padLeft(2, '0')}"
-                         " " "${date.toDate().hour >= 12 ? "PM" : "AM"}",
+                      "${DateFormat.yMd(dateLocale).format(dateTime)}  "
+                      "${DateFormat.jm(dateLocale).format(dateTime)}",
                     style: const TextStyle(
                         fontSize: 10,
                         fontFamily: interThin,

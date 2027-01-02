@@ -25,22 +25,19 @@ class ServicesScreen2 extends StatelessWidget {
                       onPressed: () {
                         Get.back();
                       },
-                      icon: const Icon(
-                        Icons.arrow_back_ios,
-                        size: 29,
-                      ),
+                      icon: const BackArrowIcon(size: 29),
                     ),
                   ],
                 ),
-                const Text("step 1 of 3"),
+                Text(context.l10n.stepOfThree),
                 Text(
                   title,
                   style: const TextStyle(fontSize: 20, fontFamily: medium),
                 ),
                 const Divider(),
 
-                const Text("How many hours do you need your professional to stay?",
-                style: TextStyle(
+                Text(context.l10n.helpersQuestion,
+                style: const TextStyle(
                   fontFamily: interThin,
                   fontSize: 14,
                 ),

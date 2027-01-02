@@ -1,5 +1,8 @@
 import 'package:flutter/foundation.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:youmeya/consent/consent.dart';
+import 'package:youmeya/controllers/locale_controller.dart';
+import 'package:youmeya/l10n/l10n.dart';
 import 'package:youmeya/view/nav_bar/nav_bar.dart';
 import 'package:youmeya/view/splash_screen/splash_screen.dart';
 
@@ -42,6 +45,14 @@ void main() async {
 
   await Firebase.initializeApp(options: _optionsForPlatform());
 
+  // Month and weekday names for both languages (used by the booking dates).
+  await initializeDateFormatting();
+
+  // The saved language (or the phone's) has to be known before the first
+  // frame, otherwise the app flashes the wrong language on start-up.
+  final localeController = Get.put(LocaleController());
+  await localeController.load();
+
   // Optional Google Sheet export. It does nothing unless credentials are
   // supplied at build time, and it never blocks startup.
   sheetsFlutter.init();
@@ -71,23 +82,32 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-      ),
-      home: FutureBuilder(
-        future: FirebaseAuth.instance.authStateChanges().first,
-        builder: (context, AsyncSnapshot<User?> snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
+    final localeController = Get.find<LocaleController>();
+    return Obx(
+      () => GetMaterialApp(
+        debugShowCheckedModeBanner: false,
+        // Both languages come from lib/l10n/*.arb. Arabic also flips the whole
+        // layout to right-to-left, because Flutter reads direction from here.
+        locale: Locale(localeController.languageCode.value),
+        fallbackLocale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          useMaterial3: true,
+        ),
+        home: FutureBuilder(
+          future: FirebaseAuth.instance.authStateChanges().first,
+          builder: (context, AsyncSnapshot<User?> snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const SplashScreen();
+            }
+            if (snapshot.hasData && snapshot.data != null) {
+              return NavBar(currentIndex: 0.obs);
+            }
             return const SplashScreen();
-          }
-          if (snapshot.hasData && snapshot.data != null) {
-            return NavBar(currentIndex: 0.obs);
-          }
-          return const SplashScreen();
-        },
+          },
+        ),
       ),
     );
   }

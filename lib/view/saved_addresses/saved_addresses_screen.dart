@@ -33,9 +33,9 @@ class _savedAddressesState extends State<savedAddresses> {
         resizeToAvoidBottomInset: false,
           appBar: AppBar(
             backgroundColor: Colors.white,
-            title: const Text(
-              "Saved Addresses",
-              style: TextStyle(fontSize: 15),
+            title: Text(
+              context.l10n.savedAddressesTitle,
+              style: const TextStyle(fontSize: 15),
             ),
             centerTitle: true,
             elevation: 0,
@@ -74,9 +74,10 @@ class _savedAddressesState extends State<savedAddresses> {
                                   },
                                   w: w,
                                   h: h * 0.09,
-                                  body: "Street ${data[index]["buildingName"]}, "
-                                      "${data[index]["flatNumber"]}, "
-                                      "flat ${data[index]["floorNumber"]} ",
+                                  body: context.l10n.addressLine(
+                                      "${data[index]["buildingName"]}",
+                                      "${data[index]["flatNumber"]}",
+                                      "${data[index]["floorNumber"]}"),
                                   title: data[index]['address']
                               ),
                             ),
@@ -93,7 +94,7 @@ class _savedAddressesState extends State<savedAddresses> {
                         },
                         color: mainColor,
                         textColor: whiteColor,
-                        title: "Add new Address"),
+                        title: context.l10n.addNewAddress),
                     20.heightBox,
                     ourButton(
                         onPress: () async{
@@ -103,7 +104,7 @@ class _savedAddressesState extends State<savedAddresses> {
                         },
                         color: mainColor,
                         textColor: whiteColor,
-                        title: "Save"),
+                        title: context.l10n.save),
                   ],
                 ),
               ]))),

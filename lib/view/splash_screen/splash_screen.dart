@@ -38,8 +38,8 @@ class SplashScreen extends StatelessWidget {
                   height: h * 0.02,
                 ),
 
-                Text("يومية",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 28,color: whiteColor),),
-                Text("بيتك نضيف بضغطة واحدة!",style: TextStyle(fontSize: 23,color: whiteColor),),
+                Text(context.l10n.appName,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 28,color: whiteColor),),
+                Text(context.l10n.splashTagline,style: TextStyle(fontSize: 23,color: whiteColor),),
                 SizedBox(
                   height: h * 0.2,
                 ),
@@ -49,7 +49,7 @@ class SplashScreen extends StatelessWidget {
                     },
                     color: mainColor,
                     textColor: fontColor,
-                    title: getStarted)
+                    title: context.l10n.getStarted)
               ],
             ),
           ),

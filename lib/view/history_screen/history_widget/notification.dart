@@ -23,18 +23,18 @@ Widget notificationWidget({double? h}) {
                       children: [
                         Image.asset(noNotification),
                         const SizedBox(height: 10),
-                        const Text(
-                          "No Notification",
+                        Text(
+                          Get.context!.l10n.noNotification,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 22,
                             fontFamily: interThin,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 15),
-                        const Text(
-                          "You don't have any notification",
+                        Text(
+                          Get.context!.l10n.noNotificationBody,
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 20),

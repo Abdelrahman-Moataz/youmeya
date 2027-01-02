@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:youmeya/l10n/l10n.dart';
+
 class BidsPage extends StatelessWidget {
   final List<Map<String, String>> bids = [
     {"name": "Mohamed", "location": "Maadi", "price": "500EGP"},
@@ -46,7 +48,7 @@ class BidsPage extends StatelessWidget {
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   subtitle: Text(
-                    "Location: ${bid["location"]}",
+                    context.l10n.locationValue("${bid["location"]}"),
                     style: TextStyle(fontSize: 14, color: Colors.grey[700]),
                   ),
                   trailing: Row(
@@ -63,7 +65,7 @@ class BidsPage extends StatelessWidget {
                           // Handle accept action
                           print("Accepted bid by ${bid["name"]}");
                         },
-                        child: Text("Accept"),
+                        child: Text(context.l10n.accept),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.green,
                           foregroundColor: Colors.white,

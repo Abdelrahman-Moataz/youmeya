@@ -55,9 +55,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   ),
                                 ),
                               ),
-                              onboardingText1.text.size(25).bold.color(fontGrey).make(),
+                              context.l10n.onboardingTitle1.text.size(25).bold.color(fontGrey).make(),
                               5.heightBox,
-                              onboText1.text.size(19).color(fontGrey).make(),
+                              context.l10n.onboardingBody1.text.size(19).color(fontGrey).make(),
                               20.heightBox,
                             ],
                           ),
@@ -72,9 +72,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   ),
                                 ),
                               ),
-                              onboardingText2.text.size(25).bold.color(fontGrey).make(),
+                              context.l10n.onboardingTitle2.text.size(25).bold.color(fontGrey).make(),
                               5.heightBox,
-                              onboText2.text.size(19).color(fontGrey).make(),
+                              context.l10n.onboardingBody2.text.size(19).color(fontGrey).make(),
                               20.heightBox,
                             ],
                           ),
@@ -89,9 +89,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   ),
                                 ),
                               ),
-                              onboardingText3.text.size(25).bold.color(fontGrey).make(),
+                              context.l10n.onboardingTitle3.text.size(25).bold.color(fontGrey).make(),
                               5.heightBox,
-                              onboText3.text.size(19).color(fontGrey).make(),
+                              context.l10n.onboardingBody3.text.size(19).color(fontGrey).make(),
                               20.heightBox,
                             ],
                           ),
@@ -106,7 +106,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             },
                             color: mainColor,
                             textColor: whiteColor,
-                            title: "Finish")
+                            title: context.l10n.finish)
                         : ourButton(
                             onPress: () {
                               controller.nextPage(
@@ -115,7 +115,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             },
                             color: mainColor,
                             textColor: whiteColor,
-                            title: buttonText),
+                            title: context.l10n.next),
                     70.heightBox,
                     Center(
                       child: SmoothPageIndicator(

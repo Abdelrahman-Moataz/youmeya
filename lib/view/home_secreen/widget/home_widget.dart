@@ -26,6 +26,8 @@ Widget homeWidget(
         children: [
           Text(
             title!,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: const TextStyle(color: Colors.black, fontFamily: interThin),
           ),
           Image.asset(img!,fit: BoxFit.fill,width: w! * 2.0,),

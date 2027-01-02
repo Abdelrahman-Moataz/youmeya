@@ -32,7 +32,7 @@ class _CompleteLoginState extends State<CompleteLogin> {
               children: [
                 Column(
                   children: [
-                    "Complete Registration"
+                    context.l10n.completeRegistration
                         .text
                         .fontFamily(medium)
                         .center
@@ -41,37 +41,37 @@ class _CompleteLoginState extends State<CompleteLogin> {
                         .make(),
                     15.heightBox,
                     customTextField(
-                      hint: "Enter your name",
-                      title: "Your Name",
+                      hint: context.l10n.yourNameHint,
+                      title: context.l10n.yourName,
                       isPass: false,
                       controller: controller.nameController,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter your name';
+                          return context.l10n.enterName;
                         }
                         return null;
                       },
                     ),
                     customTextField(
-                      hint: "+2012345678",
-                      title: "Phone number",
+                      hint: context.l10n.phoneNumberHint,
+                      title: context.l10n.phoneNumber,
                       isPass: false,
                       controller: controller.phoneNumberController,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter your Phone number';
+                          return context.l10n.enterPhone;
                         }
                         return null;
                       },
                     ),
                     customTextField(
-                      hint: "Home",
-                      title: "Address label",
+                      hint: context.l10n.addressLabelHint,
+                      title: context.l10n.addressLabel,
                       isPass: false,
                       controller: controller.addressController,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter address label';
+                          return context.l10n.enterAddressLabel;
                         }
                         return null;
                       },
@@ -80,13 +80,13 @@ class _CompleteLoginState extends State<CompleteLogin> {
                       children: [
                         Expanded(
                           child: customTextField(
-                            hint: "nasr",
-                            title: "Building name",
+                            hint: context.l10n.buildingNameHint,
+                            title: context.l10n.buildingName,
                             isPass: false,
                             controller: controller.buildingNameController,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'Please enter address label';
+                                return context.l10n.enterAddressLabel;
                               }
                               return null;
                             },
@@ -95,13 +95,13 @@ class _CompleteLoginState extends State<CompleteLogin> {
                         10.widthBox,
                         Expanded(
                           child: customTextField(
-                            hint: "12",
-                            title: "Building number",
+                            hint: context.l10n.buildingNumberHint,
+                            title: context.l10n.buildingNumber,
                             isPass: false,
                             controller: controller.buildingNumberController,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'Please enter address label';
+                                return context.l10n.enterAddressLabel;
                               }
                               return null;
                             },
@@ -113,13 +113,13 @@ class _CompleteLoginState extends State<CompleteLogin> {
                       children: [
                         Expanded(
                           child: customTextField(
-                            hint: "15",
-                            title: "Floor number",
+                            hint: context.l10n.floorNumberHint,
+                            title: context.l10n.floorNumber,
                             isPass: false,
                             controller: controller.floorNumberController,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'Please enter address label';
+                                return context.l10n.enterAddressLabel;
                               }
                               return null;
                             },
@@ -128,13 +128,13 @@ class _CompleteLoginState extends State<CompleteLogin> {
                         10.widthBox,
                         Expanded(
                           child: customTextField(
-                            hint: "5",
-                            title: "Flat number",
+                            hint: context.l10n.flatNumberHint,
+                            title: context.l10n.flatNumber,
                             isPass: false,
                             controller: controller.flatNumberController,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'Please enter address label';
+                                return context.l10n.enterAddressLabel;
                               }
                               return null;
                             },
@@ -143,14 +143,14 @@ class _CompleteLoginState extends State<CompleteLogin> {
                       ],
                     ),
                     customTextField(
-                      hint: "Address details",
-                      title: "",
+                      hint: context.l10n.addressDetailsHint,
+                      title: context.l10n.addressDetails,
                       isPass: false,
                       controller: controller.moreDetailsController,
                       mLine: 3,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter address label';
+                          return context.l10n.enterAddressLabel;
                         }
                         return null;
                       },
@@ -193,7 +193,7 @@ class _CompleteLoginState extends State<CompleteLogin> {
                                       phoneNumber:
                                           controller.phoneNumberController.text)
                                   .then((value) {
-                                VxToast.show(context, msg: loggedIn,showTime: 6000);
+                                VxToast.show(context, msg: context.l10n.loggedIn,showTime: 6000);
                                 controller.addressController.clear();
                                 controller.buildingNameController.clear();
                                 controller.buildingNumberController.clear();
@@ -211,7 +211,7 @@ class _CompleteLoginState extends State<CompleteLogin> {
                         },
                         color: mainColor,
                         textColor: whiteColor,
-                        title: "Save"),
+                        title: context.l10n.save),
                   ],
                 ),
               ],

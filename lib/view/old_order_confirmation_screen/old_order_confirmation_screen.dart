@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:intl/intl.dart';
 import 'package:youmeya/consent/consent.dart';
 import 'package:youmeya/controllers/profile_controller.dart';
 import '../checkout_screen/checkout_screen.dart';
@@ -100,16 +99,16 @@ class _OldOrderConfirmationState extends State<OldOrderConfirmation> {
                           onPressed: () {
                             Get.back();
                           },
-                          icon: const Icon(Icons.arrow_back_ios),
+                          icon: const BackArrowIcon(),
                         ),
-                        const Text("Order confirmation"),
+                        Text(context.l10n.oldOrderConfirmation),
                         const Text("             "),
                       ],
                     ),
                     (h * 0.05).heightBox,
-                    const Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text("Number of Items")),
+                    Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(context.l10n.numberOfItemsLabel)),
                     5.heightBox,
                     InkWell(
                       onTap: () {},
@@ -135,7 +134,10 @@ class _OldOrderConfirmationState extends State<OldOrderConfirmation> {
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 15.0),
-                                  child: Text(location,
+                                  child: Text(
+                                      context.l10n.numberOfItems(int.tryParse(
+                                              location.split(' ').first) ??
+                                          1),
                                       style:
                                           const TextStyle(color: borderColor)),
                                 ),
@@ -154,11 +156,9 @@ class _OldOrderConfirmationState extends State<OldOrderConfirmation> {
                       ),
                     ),
                     (h * 0.05).heightBox,
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        "Select Time",
-                      ),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(context.l10n.selectTime),
                     ),
                     5.heightBox,
                     InkWell(
@@ -180,8 +180,14 @@ class _OldOrderConfirmationState extends State<OldOrderConfirmation> {
                                   const EdgeInsets.symmetric(horizontal: 10.0),
                               child: Text(
                                 _selectedTime != null
-                                    ? DateFormat.jm().format(_selectedTime!)
-                                    : 'Select Time',
+                                    ? MaterialLocalizations.of(context)
+                                        .formatTimeOfDay(
+                                      TimeOfDay.fromDateTime(_selectedTime!),
+                                      alwaysUse24HourFormat:
+                                          MediaQuery.of(context)
+                                              .alwaysUse24HourFormat,
+                                    )
+                                    : context.l10n.selectTime,
                                 style: const TextStyle(color: whiteColor),
                               ),
                             ),
@@ -192,9 +198,9 @@ class _OldOrderConfirmationState extends State<OldOrderConfirmation> {
                       ),
                     ),
                     (h * 0.05).heightBox,
-                    const Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text("Select Date")),
+                    Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(context.l10n.selectDate)),
                     5.heightBox,
                     InkWell(
                       onTap: () {
@@ -215,8 +221,9 @@ class _OldOrderConfirmationState extends State<OldOrderConfirmation> {
                                   const EdgeInsets.symmetric(horizontal: 10.0),
                               child: Text(
                                 _selectedDate != null
-                                    ? DateFormat.yMMMd().format(_selectedDate!)
-                                    : 'Select Date',
+                                    ? MaterialLocalizations.of(context)
+                                        .formatMediumDate(_selectedDate!)
+                                    : context.l10n.selectDate,
                                 style: const TextStyle(color: whiteColor),
                               ),
                             ),
@@ -227,9 +234,9 @@ class _OldOrderConfirmationState extends State<OldOrderConfirmation> {
                       ),
                     ),
                     (h * 0.05).heightBox,
-                    const Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text("Payment method")),
+                    Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(context.l10n.paymentMethodLabel)),
                     (10).heightBox,
                     Container(
                       decoration: BoxDecoration(
@@ -241,7 +248,7 @@ class _OldOrderConfirmationState extends State<OldOrderConfirmation> {
                           children: [
                             Image.asset(cash),
                             20.widthBox,
-                            const Text("Cash On Delivery"),
+                            Text(context.l10n.cashOnDelivery),
                             5.widthBox,
                           ],
                         ),
@@ -250,9 +257,9 @@ class _OldOrderConfirmationState extends State<OldOrderConfirmation> {
                     (h * 0.05).heightBox,
                     customTextField(
                       controller: controller.nameController,
-                      title: "Special Requests",
+                      title: context.l10n.specialRequests,
                       hint:
-                          "Type Your Special Request Here If The Items Are (Suit,Dress,etc...)",
+                          context.l10n.specialRequestsHint,
                       validator: (title) {
                         return null;
                       },
@@ -266,7 +273,7 @@ class _OldOrderConfirmationState extends State<OldOrderConfirmation> {
                         },
                         color: mainColor,
                         textColor: whiteColor,
-                        title: "Next")
+                        title: context.l10n.next)
                   ],
                 ),
               ],

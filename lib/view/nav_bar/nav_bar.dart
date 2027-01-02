@@ -59,15 +59,18 @@ class _NavBarState extends State<NavBar> {
     var controller = Get.put(HomeController());
     print(controller.currentNavIndex.value);
 
-    var navBarItem = const [
-      BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: home),
+    final navBarItem = [
       BottomNavigationBarItem(
-          icon: Icon(Icons.access_time_outlined), label: history),
+          icon: const Icon(Icons.home_outlined), label: context.l10n.navHome),
+      BottomNavigationBarItem(
+          icon: const Icon(Icons.access_time_outlined),
+          label: context.l10n.navBooking),
       // BottomNavigationBarItem(
       //     icon: Icon(Icons.shopping_basket_outlined), label: "basket"),
       //
       BottomNavigationBarItem(
-          icon: Icon(Icons.person_2_outlined), label: profile),
+          icon: const Icon(Icons.person_2_outlined),
+          label: context.l10n.navProfile),
     ];
 
     var navBody = [
@@ -103,8 +106,8 @@ class _NavBarState extends State<NavBar> {
       context: context,
       builder: (BuildContext context) {
         return CupertinoAlertDialog(
-          title: const Text("No Internet Connection"),
-          content: const Text("Please check your internet connection"),
+          title: Text(context.l10n.noInternetTitle),
+          content: Text(context.l10n.noInternetBody),
           actions: <Widget>[
             TextButton(
                 onPressed: ()async{
@@ -117,7 +120,7 @@ class _NavBarState extends State<NavBar> {
                     setState(() {isAlertSet = true;});
                   }
                 },
-                child: const Text("OK"))
+                child: Text(context.l10n.ok))
           ],
         );
       }

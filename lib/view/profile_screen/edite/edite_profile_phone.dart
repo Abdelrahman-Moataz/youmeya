@@ -21,14 +21,11 @@ class EditeProfilePhone extends StatelessWidget {
                       onPressed: () {
                         Get.back();
                       },
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_outlined,
-                        color: borderColor,
-                      ),
+                      icon: const BackArrowIcon(color: borderColor),
                     ),
-                    const Text(
-                      "Edit my phone number",
-                      style: TextStyle(
+                    Text(
+                      context.l10n.editMyPhone,
+                      style: const TextStyle(
                         color: borderColor,
                         fontSize: 16,
                       ),
@@ -50,8 +47,8 @@ class EditeProfilePhone extends StatelessWidget {
 
 
                       customTextField(
-                          title: "Phone Number",
-                          hint: "Phone Number",
+                          title: context.l10n.phoneNumber,
+                          hint: context.l10n.phoneNumber,
                           isPass: false,
                           controller: controller.phoneNumberController),
 
@@ -71,12 +68,12 @@ class EditeProfilePhone extends StatelessWidget {
 
                                   phoneNumber: controller.phoneNumberController.text,
                                 );
-                                VxToast.show(context, msg: "Updated");
+                                VxToast.show(context, msg: context.l10n.updated);
                                 Get.back();
                                                             },
                               color: mainColor,
                               textColor: whiteColor,
-                              title: "save")),
+                              title: context.l10n.save)),
                     ],
                   ),
                 ),

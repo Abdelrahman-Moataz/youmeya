@@ -92,7 +92,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           rawName.toLowerCase() == 'name')
                       ? (authName.isNotEmpty
                           ? authName
-                          : (emailName.isNotEmpty ? emailName : 'there'))
+                          : (emailName.isNotEmpty
+                              ? emailName
+                              : context.l10n.greetingFallback))
                       : rawName;
                   return ListView(
                     shrinkWrap: true,
@@ -114,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                        Text(
-                                        "👋 Hello, $greetingName",
+                                        context.l10n.greeting(greetingName),
                                         style: const TextStyle(
                                           fontFamily: interThin,
                                           fontSize: 23.0
@@ -146,9 +148,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 color: mainColor.withOpacity(0.08),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: const Text(
-                                'Your profile is not set up yet. Add your details in Profile so we know where to deliver.',
-                                style: TextStyle(
+                              child: Text(
+                                context.l10n.profileNotSetUp,
+                                style: const TextStyle(
                                   fontFamily: interThin,
                                   fontSize: 13,
                                 ),
@@ -169,11 +171,11 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           const SizedBox(height: 10),
-                          const Row(
+                          Row(
                             children: [
                               Text(
                                 mark,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                   fontFamily: medium,
@@ -181,8 +183,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                               Text(
-                                explore,
-                                style: TextStyle(
+                                context.l10n.exploreOurServices,
+                                style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w500,
                                   fontFamily: interThin,
@@ -213,7 +215,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 },
                                 h: h * 0.4,
                                 w: w * 0.4,
-                                title: homeTitle[index],
+                                title: localizedServiceName(context.l10n, homeTitle[index]),
                                 //color: col[index],
                                 img: servicess[index],
                               );

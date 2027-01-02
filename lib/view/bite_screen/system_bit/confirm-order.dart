@@ -41,12 +41,12 @@ class ConfirmationPage extends StatelessWidget {
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Bid confirmed and saved successfully!")),
+        SnackBar(content: Text(context.l10n.bidConfirmed)),
       );
     } catch (error) {
       print("Error submitting bid: $error");
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Failed to submit bid")),
+        SnackBar(content: Text(context.l10n.bidFailed)),
       );
     }
   }
@@ -55,26 +55,32 @@ class ConfirmationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Confirm Bid"),
+        title: Text(context.l10n.confirmBid),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Service: $serviceName", style: TextStyle(fontSize: 18)),
-            SizedBox(height: 8),
-            Text("Provider: ${bid["provider"]}", style: TextStyle(fontSize: 18)),
-            SizedBox(height: 8),
-            Text("Price: ${bid["price"]} LE", style: TextStyle(fontSize: 18)),
-            SizedBox(height: 8),
-            Text("Time: ${DateTime.now().toLocal().toString()}", style: TextStyle(fontSize: 18)),
+            Text(context.l10n.serviceValue("$serviceName"),
+                style: const TextStyle(fontSize: 18)),
+            const SizedBox(height: 8),
+            Text(context.l10n.providerValue("${bid["provider"]}"),
+                style: const TextStyle(fontSize: 18)),
+            const SizedBox(height: 8),
+            Text(context.l10n.priceValue("${bid["price"]}"),
+                style: const TextStyle(fontSize: 18)),
+            const SizedBox(height: 8),
+            Text(
+                context.l10n.timeValue(
+                    "${DateTime.now().toLocal().toString()}"),
+                style: const TextStyle(fontSize: 18)),
             SizedBox(height: 24),
             ElevatedButton(
               onPressed: () { confirmAndSubmitBid(context);
                 Get.to( NavBar(currentIndex: 0.obs));
                 },
-              child: Text("Confirm and Submit"),
+              child: Text(context.l10n.confirmAndSubmit),
             ),
           ],
         ),

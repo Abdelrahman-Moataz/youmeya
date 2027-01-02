@@ -1,0 +1,356 @@
+{
+  "@@locale": "en",
+  "appName": "Youmeya",
+  "getStarted": "Get started",
+  "next": "Next",
+  "finish": "Finish",
+  "save": "Save",
+  "submit": "Submit",
+  "cancel": "Cancel",
+  "ok": "OK",
+  "details": "Details",
+  "review": "Review",
+  "login": "Login",
+  "signUpTitle": "Create Account",
+  "createAccount": "Create Account",
+  "emailAddress": "Email Address",
+  "emailHint": "abdc@example.com",
+  "password": "Password",
+  "confirmYourPassword": "Confirm Your Password",
+  "createNewAccountLink": "Don’t Have An Account? Sign Up",
+  "alreadyHaveAccountLink": "Already A User? Login",
+  "completeRegistration": "Complete Registration",
+  "yourName": "Your Name",
+  "yourNameHint": "Enter your name",
+  "phoneNumber": "Phone number",
+  "phoneNumberHint": "+2012345678",
+  "addressLabel": "Address label",
+  "addressLabelHint": "Home",
+  "buildingName": "Building name",
+  "buildingNameHint": "nasr",
+  "buildingNumber": "Building number",
+  "buildingNumberHint": "12",
+  "floorNumber": "Floor number",
+  "floorNumberHint": "15",
+  "flatNumber": "Flat number",
+  "flatNumberHint": "5",
+  "addressDetails": "Address details",
+  "addressDetailsHint": "Address details",
+  "loggedIn": "Logged in successfully",
+  "signedOut": "Signed out successfully",
+  "errorGeneric": "An error occurred",
+  "errorNoUser": "No user found for that email.",
+  "errorWrongPassword": "Wrong password provided for that user.",
+  "errorNotSignedIn": "You are not signed in.",
+  "errorPasswordsDoNotMatch": "Passwords do not match",
+  "enterName": "Please enter your name",
+  "enterPassword": "Please enter your password",
+  "confirmPasswordPrompt": "Please confirm your password",
+  "enterPhone": "Please enter your Phone number",
+  "enterAddressLabel": "Please enter address label",
+  "enterSpecialRequest": "Please enter your special request",
+  "savedSuccessfully": "Saved successfully",
+  "updated": "Updated",
+  "noInternetTitle": "No Internet Connection",
+  "noInternetBody": "Please check your internet connection",
+  "greeting": "👋 Hello, {name}",
+  "greetingFallback": "there",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNotSetUp": "Your profile is not set up yet. Add your details in Profile so we know where to deliver.",
+  "exploreOurServices": "Explore Our Services",
+  "navHome": "Home",
+  "navBooking": "Booking",
+  "navProfile": "Profile",
+  "splashTagline": "Your home, spotless with one tap!",
+  "onboardingTitle1": "Welcome to Youmeya",
+  "onboardingTitle2": "Choose from a range of services",
+  "onboardingTitle3": "Book in 3 easy steps",
+  "onboardingBody1": " Your trusted partner for spotless spaces. Let’s make your home and workplace shine effortlessly",
+  "onboardingBody2": "Normal Cleaning, Deep Cleaning, Laundry, Ironing, and Commercial Cleaning. We’ve got all your cleaning needs covered",
+  "onboardingBody3": "Select a service, schedule a time, and enjoy a spotless space. It’s that simple!",
+  "serviceNormalCleaning": "Normal Cleaning",
+  "serviceDeepCleaning": "Deep Cleaning",
+  "serviceDryCleaning": "Dry Cleaning",
+  "serviceDryCleaningAndIron": "Dry Cleaning And Iron",
+  "servicePackagesAndMoves": "Packages And Moves",
+  "serviceFurnitureCleaning": "Furniture Cleaning",
+  "serviceDescription": "Experience a spotless home with our professional cleaning services. Our skilled team provides thorough cleaning for every room, ensuring a fresh and inviting space. From dusting and mopping to wiping down surfaces, we handle all your cleaning needs with precision and care. Whether it's a one-time deep clean or regular maintenance, we tailor our services to meet your specific requirements. Enjoy a cleaner, healthier home without the hassle.",
+  "startsFrom": "Starts from {amount} EGP",
+  "@startsFrom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "descriptionLabel": "Description",
+  "bookNow": "Book Now",
+  "hoursQuestion": "How many hours do you need your helpers to stay?",
+  "serviceDetailsLabel": "Service Details",
+  "serviceDetailsHint": "Enter details about the service",
+  "whenService": "When would you like your service?",
+  "whatTimeService": "What time would you like your service?",
+  "selectDate": "Select Date",
+  "selectTime": "Select Time",
+  "placeOrder": "Place Order",
+  "orderPlacedSuccess": "Order placed successfully!",
+  "orderFailed": "Failed to place order. Try again.",
+  "fillAllFields": "Please fill in all fields",
+  "accept": "Accept",
+  "locationValue": "Location: {location}",
+  "@locationValue": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "myProfile": "My Profile",
+  "nameValue": "Name: {name}",
+  "@nameValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneValue": "Phone Number: +2 {phone}",
+  "@phoneValue": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "updateAccountInfo": "Update Account Information",
+  "savedAddressesTitle": "Saved Addresses",
+  "changeLanguage": "Change Language",
+  "languageTitle": "Choose your language",
+  "english": "English",
+  "arabic": "العربية",
+  "faq": "FAQ",
+  "about": "About",
+  "signOut": "Signout",
+  "profileData": "Profile Data",
+  "labelName": "Name",
+  "labelEmail": "Email",
+  "labelPhone": "Phone",
+  "labelPassword": "Password",
+  "notAvailable": "Not available",
+  "editMyName": "Edit my Name",
+  "editMyEmail": "Edite my Email",
+  "editMyPhone": "Edit my phone number",
+  "editMyPassword": "Edite my Password",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "addNewAddress": "Add new Address",
+  "aboutTitle": "About Youmeya",
+  "aboutIntro": "Welcome to YouMeya, your go-to solution for all your ironing and dry cleaning needs. We understand the hassle of keeping your clothes crisp and clean, which is why we've designed YouMeya to make your life easier.",
+  "aboutMissionTitle": "Our Mission",
+  "aboutMission": "At YouMeya, our mission is to provide you with the most convenient and efficient ironing and dry cleaning services. We strive to deliver impeccable results while saving you time and effort, so you can focus on what truly matters.",
+  "aboutWhyTitle": "Why Choose YouMeya?",
+  "aboutWhy": "YouMeya combines advanced technology with exceptional service to provide you with a seamless experience. Whether you need a quick press for a business meeting or a thorough cleaning for your delicate garments, YouMeya is here to help.",
+  "aboutContactTitle": "Contact Us",
+  "aboutContactBody": "Got questions or need assistance? Feel free to reach out to us:",
+  "aboutEmail": "* Email: YoumeyaApp@outlook.com",
+  "aboutThanks": "Thank you for choosing YouMeya. We look forward to serving you!",
+  "checkout": "Checkout",
+  "yourBasket": "Your Basket",
+  "cartIsEmpty": "Cart is Empty",
+  "selectPickupDate": "Select Pickup Date",
+  "selectPickupTime": "Select Pickup Time",
+  "selectAddress": "Select Address",
+  "selectLocation": "Select Location",
+  "deliveringTo": "Delivering to",
+  "paymentMethod": "Payment Method",
+  "cash": "Cash",
+  "visa": "Visa",
+  "specialRequest": "Special Request",
+  "specialRequestHint": "Enter your special request",
+  "subtotal": "Subtotal",
+  "delivery": "Delivery",
+  "total": "Total",
+  "egpAmount": "{amount} EGP",
+  "@egpAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryFeesLabel": "Delivery Fees",
+  "trackMyOrder": "Track My Order",
+  "orderConfirmationTitle": "Order Confirmation",
+  "yourOrderIsPlaced": "Your Order Is Placed!",
+  "orderPlacedBody": "You can track your order from the \nhistory screen or click the below button",
+  "historyTitle": "History",
+  "noOrderYet": "No order yet",
+  "orderPlacedStatus": "order Placed",
+  "confirmedStatus": "Confirmed",
+  "onDeliveryStatus": "order on delivery",
+  "deliveredStatus": "Order delivered",
+  "doneStatus": "Done",
+  "orderNum": "Order num: #{number}",
+  "@orderNum": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "numberOfItems": "Number Of Items: {count, plural, =0{none} =1{1 item} other{{count} items}}",
+  "@numberOfItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderDetailsTitle": "Order Details",
+  "orderItems": "Order Items",
+  "deliveryAddress": "Delivery Address",
+  "trackYourOrder": "Track Your Order",
+  "orderStatusTitle": "Order Status",
+  "support": "Support",
+  "stepReceived": "Received",
+  "stepMagic": "Magic Happening",
+  "stepDone": "Done",
+  "stepDelivered": "Delivered",
+  "orderRating": "Order Rating",
+  "writeReview": "Write a review",
+  "noNotification": "No Notification",
+  "noNotificationBody": "You don't have any notification",
+  "somethingWrongBody": "Oops, your connection seems off... \nKeep Calm, light a fire and click the below button",
+  "driveMeHome": "Drive me home",
+  "noProducts": "No Products available",
+  "itemAdded": "Item added to the Basket",
+  "tabTop": "Top",
+  "tabBottoms": "Bottoms",
+  "tabFormal": "Formal",
+  "topsBasketEmpty": "Tops Basket is Empty",
+  "bottomsBasketEmpty": "Bottoms Basket is Empty",
+  "formalBasketEmpty": "Formal Basket is Empty",
+  "basketTitle": "Basket",
+  "noOrderYetBasket": "No Order Yet",
+  "goToCheckout": "Go to Check out",
+  "stepOfThree": "step 1 of 3",
+  "helpersQuestion": "How many hours do you need your professional to stay?",
+  "ordersTitle": "Orders",
+  "noOrdersFound": "No orders found",
+  "couldNotLoadOrders": "Could not load orders ({code}).",
+  "@couldNotLoadOrders": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "orderIdLabel": "Order ID: {id}",
+  "@orderIdLabel": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLabel": "Status: {status}",
+  "@statusLabel": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyLabel": "Currency: {currency}",
+  "@currencyLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "totalLabel": "Total: {total}",
+  "@totalLabel": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dateCreatedLabel": "Date Created: {date}",
+  "@dateCreatedLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "submitDataTitle": "Submit Data",
+  "serviceLabel": "Service",
+  "howManyPeople": "How many people",
+  "feesInLE": "Fees in LE",
+  "dataSubmitted": "Data submitted successfully!",
+  "dataSubmitFailed": "Failed to submit data",
+  "confirmBid": "Confirm Bid",
+  "serviceValue": "Service: {name}",
+  "@serviceValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "providerValue": "Provider: {name}",
+  "@providerValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "priceValue": "Price: {price} LE",
+  "@priceValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "timeValue": "Time: {time}",
+  "@timeValue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmAndSubmit": "Confirm and Submit",
+  "bidConfirmed": "Bid confirmed and saved successfully!",
+  "bidFailed": "Failed to submit bid",
+  "oldOrderConfirmation": "Order confirmation",
+  "numberOfItemsLabel": "Number of Items",
+  "paymentMethodLabel": "Payment method",
+  "cashOnDelivery": "Cash On Delivery",
+  "specialRequests": "Special Requests",
+  "specialRequestsHint": "Type Your Special Request Here If The Items Are (Suit,Dress,etc...)",
+  "addressLine": "Street {buildingName}, flat {flatNumber}, floor {floorNumber}",
+  "@addressLine": {
+    "placeholders": {
+      "buildingName": {
+        "type": "String"
+      },
+      "flatNumber": {
+        "type": "String"
+      },
+      "floorNumber": {
+        "type": "String"
+      }
+    }
+  }
+}

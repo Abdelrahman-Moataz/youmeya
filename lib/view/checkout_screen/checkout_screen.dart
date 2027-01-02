@@ -1,6 +1,6 @@
 import 'package:youmeya/consent/consent.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:intl/intl.dart';
 import 'package:youmeya/view/checkout_screen/widget/cashorvisa.dart';
 import 'package:youmeya/view/checkout_screen/widget/day-container.dart';
 import 'package:youmeya/view/checkout_screen/widget/list_of_items.dart';
@@ -38,6 +38,8 @@ class _CheckOutState extends State<CheckOut> {
   var controller = Get.put(CartController());
   var controllerQ = Get.put(ProductController());
 
+  // Stored values stay in English; only the label shown to the customer
+  // changes with the language.
   List<String> pay = ["Cash", "Visa"];
   List<String> payImg = [cash, visa];
   int selectedValue = 0;
@@ -70,47 +72,24 @@ class _CheckOutState extends State<CheckOut> {
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
     final h = MediaQuery.of(context).size.height;
-
-    String getTodayDate() {
-      final now = DateTime.now();
-      final formatter = DateFormat("d MMM"); // EEEE for full weekday name
-      final todayDate = formatter.format(now);
-      return todayDate;
-    }
-
-    String getTodayDayName() {
-      final now = DateTime.now();
-      final formatter = DateFormat("EEE"); // EEEE for full weekday name
-      final todayDate = formatter.format(now);
-      return todayDate;
-    }
+    final payLabels = [context.l10n.cash, context.l10n.visa];
+    // Dates and times follow the chosen language, so Arabic shows Arabic
+    // weekdays and months rather than English ones.
+    final dateLocale = Localizations.localeOf(context).toString();
 
     String? TomorrowsDate;
     String? TomorrowsDayName;
 
+    // Weekday and date labels follow the chosen language, so Arabic shows
+    // Arabic weekdays and months rather than English ones.
     String getTomorrowsDate(int daysToAdd) {
-      final now = DateTime.now();
-      final tomorrow = now.add(Duration(days: daysToAdd)); // Add selected day
-      final formatter = DateFormat("d MMM"); // Or any desired format
-      final tomorrowDate = formatter.format(tomorrow);
-      return tomorrowDate;
+      final tomorrow = DateTime.now().add(Duration(days: daysToAdd));
+      return DateFormat.MMMd(dateLocale).format(tomorrow);
     }
 
     String getTomorrowsDayName(int daysToAdd) {
-      final now = DateTime.now();
-      final tomorrow = now.add(Duration(days: daysToAdd)); // Add selected day
-      final formatter = DateFormat("EEE"); // Or any desired format
-      final tomorrowDate = formatter.format(tomorrow);
-      return tomorrowDate;
-    }
-
-    String getTomorrowInfo(int daysToAdd, String format) {
-      final now = DateTime.now();
-      final tomorrow =
-          now.add(Duration(days: daysToAdd)); // Add specified number of days
-      final formatter = DateFormat(format); // Use specified format
-      final tomorrowInfo = formatter.format(tomorrow);
-      return tomorrowInfo;
+      final tomorrow = DateTime.now().add(Duration(days: daysToAdd));
+      return DateFormat.E(dateLocale).format(tomorrow);
     }
 
     return SafeArea(
@@ -127,9 +106,9 @@ class _CheckOutState extends State<CheckOut> {
                     onPressed: () {
                       Get.back();
                     },
-                    icon: const Icon(Icons.arrow_back_ios),
+                    icon: const BackArrowIcon(),
                   ),
-                  const Text("Checkout"),
+                  Text(context.l10n.checkout),
                   const Text("        "),
                 ],
               ),
@@ -139,7 +118,7 @@ class _CheckOutState extends State<CheckOut> {
                 child: ListView(
                   shrinkWrap: true,
                   children: [
-                    const Text("Your Basket"),
+                    Text(context.l10n.yourBasket),
                     10.heightBox,
                     SizedBox(
                       height: h * 0.05,
@@ -157,7 +136,9 @@ class _CheckOutState extends State<CheckOut> {
                             } else if (snapshot.data!.docs.isEmpty) {
                               return Center(
                                 child:
-                                    "Cart is Empty".text.color(bottom).make(),
+                                    context.l10n.cartIsEmpty.text
+                                        .color(bottom)
+                                        .make(),
                               );
                             } else {
                               var data = snapshot.data!.docs;
@@ -178,7 +159,7 @@ class _CheckOutState extends State<CheckOut> {
                           }),
                     ),
                     10.heightBox,
-                    const Text("Select Pickup Date"),
+                    Text(context.l10n.selectPickupDate),
                     10.heightBox,
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -205,7 +186,7 @@ class _CheckOutState extends State<CheckOut> {
                       ),
                     ),
                     10.heightBox,
-                    const Text("Select Pickup Time"),
+                    Text(context.l10n.selectPickupTime),
                     10.heightBox,
                     InkWell(
                       onTap: () {
@@ -230,8 +211,9 @@ class _CheckOutState extends State<CheckOut> {
                                   const EdgeInsets.symmetric(horizontal: 10.0),
                               child: Text(
                                 _selectedTime != null
-                                    ? DateFormat.jm().format(_selectedTime!)
-                                    : 'Select Time',
+                                    ? DateFormat.jm(dateLocale)
+                                        .format(_selectedTime!)
+                                    : context.l10n.selectTime,
                                 style: const TextStyle(color: whiteColor),
                               ),
                             ),
@@ -242,7 +224,7 @@ class _CheckOutState extends State<CheckOut> {
                       ),
                     ),
                     10.heightBox,
-                    const Text("Select Address"),
+                    Text(context.l10n.selectAddress),
                     10.heightBox,
                     InkWell(
                       onTap: () {
@@ -255,9 +237,9 @@ class _CheckOutState extends State<CheckOut> {
                               child: Column(
                                 children: [
                                   const SizedBox(height: 20),
-                                  const Text(
-                                    'Select Location',
-                                    style: TextStyle(
+                                  Text(
+                                    context.l10n.selectLocation,
+                                    style: const TextStyle(
                                       fontSize: 20,
                                       fontWeight: FontWeight.bold,
                                       fontFamily: interThin,
@@ -286,10 +268,12 @@ class _CheckOutState extends State<CheckOut> {
                                               itemCount: data.length,
                                               itemBuilder: (context, index) {
                                                 final location =
-                                                    "${data[index]['address']} ,"
-                                                    " Street ${data[index]["buildingName"]}, "
-                                                    "${data[index]["flatNumber"]}, "
-                                                    "flat ${data[index]["floorNumber"]} ";
+                                                    "${data[index]['address']} · "
+                                                    "${context.l10n.addressLine(
+                                                  "${data[index]["buildingName"]}",
+                                                  "${data[index]["flatNumber"]}",
+                                                  "${data[index]["floorNumber"]}",
+                                                )}";
 
                                                 return ListTile(
                                                   title: Text(location),
@@ -325,20 +309,26 @@ class _CheckOutState extends State<CheckOut> {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text(
-                                "Delivering to",
-                                style: TextStyle(
+                              Text(
+                                context.l10n.deliveringTo,
+                                style: const TextStyle(
                                   fontSize: 12,
                                   fontFamily: medium,
                                   color: whiteColor,
                                 ),
                               ),
-                              Text(
-                                _selectedLocation ?? 'Select Location',
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontFamily: medium,
-                                  color: whiteColor,
+                              Flexible(
+                                child: Text(
+                                  _selectedLocation ??
+                                      context.l10n.selectLocation,
+                                  textAlign: TextAlign.end,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontFamily: medium,
+                                    color: whiteColor,
+                                  ),
                                 ),
                               ),
                               const Icon(Icons.location_pin,
@@ -349,7 +339,7 @@ class _CheckOutState extends State<CheckOut> {
                       ),
                     ),
                     10.heightBox,
-                    const Text("Payment Method"),
+                    Text(context.l10n.paymentMethod),
                     10.heightBox,
                     Column(
                       children: List.generate(
@@ -368,7 +358,7 @@ class _CheckOutState extends State<CheckOut> {
                                 child: cashOrVisa(
                                   context1: context,
                                   context2: context,
-                                  title: pay[index],
+                                  title: payLabels[index],
                                   colur: index == selectedValue
                                       ? bottom
                                       : mainColor, // Change color based on the selected index
@@ -377,17 +367,17 @@ class _CheckOutState extends State<CheckOut> {
                               )),
                     ),
                     10.heightBox,
-                    const Text("Special Request"),
+                    Text(context.l10n.specialRequest),
                     10.heightBox,
                     customTextField(
                       mLine: 5,
                       title: "",
-                      hint: "Enter your special request",
+                      hint: context.l10n.specialRequestHint,
                       controller: controller.moreDetailsController,
                       isPass: false,
                       validator: (value) {
                         if (value!.isEmpty) {
-                          return "Please enter your special request";
+                          return context.l10n.enterSpecialRequest;
                         }
                         return null;
                       },
@@ -396,16 +386,16 @@ class _CheckOutState extends State<CheckOut> {
                     Column(children: [
                       Row(
                         children: [
-                          const Text("Subtotal"),
+                          Text(context.l10n.subtotal),
                           const Spacer(),
-                          Text("${controller.totalP} EGP"),
+                          Text(context.l10n.egpAmount("${controller.totalP}")),
                         ],
                       ),
-                      const Row(
+                      Row(
                         children: [
-                          Text("Delivery"),
-                          Spacer(),
-                          Text("$deliveryFees EGP"),
+                          Text(context.l10n.delivery),
+                          const Spacer(),
+                          Text(context.l10n.egpAmount("$deliveryFees")),
                         ],
                       ),
                       const Divider(
@@ -413,9 +403,10 @@ class _CheckOutState extends State<CheckOut> {
                       ),
                       Row(
                         children: [
-                          const Text("Total"),
+                          Text(context.l10n.total),
                           const Spacer(),
-                          Text("${controller.totalP + deliveryFees} EGP"),
+                          Text(context.l10n
+                              .egpAmount("${controller.totalP + deliveryFees}")),
                         ],
                       ),
                       15.heightBox,
@@ -441,7 +432,7 @@ class _CheckOutState extends State<CheckOut> {
                         },
                         color: mainColor,
                         textColor: whiteColor,
-                        title: 'PLACE ORDER',
+                        title: context.l10n.placeOrder,
                       ),
                       30.heightBox,
                     ]),

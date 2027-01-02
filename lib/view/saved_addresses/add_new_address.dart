@@ -18,7 +18,7 @@ class AddNewAdress extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
-          title: const Text("Add new Address"),
+          title: Text(context.l10n.addNewAddress),
           centerTitle: true,
         ),
         body: Padding(
@@ -30,13 +30,13 @@ class AddNewAdress extends StatelessWidget {
               children: [
 
                 customTextField(
-                  hint: "Home",
-                  title: "Address label",
+                  hint: context.l10n.addressLabelHint,
+                  title: context.l10n.addressLabel,
                   isPass: false,
                   controller: controller.addressController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter address label';
+                      return context.l10n.enterAddressLabel;
                     }
                     return null;
                   },
@@ -45,13 +45,13 @@ class AddNewAdress extends StatelessWidget {
                   children: [
                     Expanded(
                       child: customTextField(
-                        hint: "nasr",
-                        title: "Building name",
+                        hint: context.l10n.buildingNameHint,
+                        title: context.l10n.buildingName,
                         isPass: false,
                         controller: controller.buildingNameController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter address label';
+                            return context.l10n.enterAddressLabel;
                           }
                           return null;
                         },
@@ -60,13 +60,13 @@ class AddNewAdress extends StatelessWidget {
                     10.widthBox,
                     Expanded(
                       child: customTextField(
-                        hint: "12",
-                        title: "Building number",
+                        hint: context.l10n.buildingNumberHint,
+                        title: context.l10n.buildingNumber,
                         isPass: false,
                         controller: controller.buildingNumberController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter address label';
+                            return context.l10n.enterAddressLabel;
                           }
                           return null;
                         },
@@ -78,13 +78,13 @@ class AddNewAdress extends StatelessWidget {
                   children: [
                     Expanded(
                       child: customTextField(
-                        hint: "15",
-                        title: "Floor number",
+                        hint: context.l10n.floorNumberHint,
+                        title: context.l10n.floorNumber,
                         isPass: false,
                         controller: controller.floorNumberController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter address label';
+                            return context.l10n.enterAddressLabel;
                           }
                           return null;
                         },
@@ -93,13 +93,13 @@ class AddNewAdress extends StatelessWidget {
                     10.widthBox,
                     Expanded(
                       child: customTextField(
-                        hint: "5",
-                        title: "Flat number",
+                        hint: context.l10n.flatNumberHint,
+                        title: context.l10n.flatNumber,
                         isPass: false,
                         controller: controller.flatNumberController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter address label';
+                            return context.l10n.enterAddressLabel;
                           }
                           return null;
                         },
@@ -108,14 +108,14 @@ class AddNewAdress extends StatelessWidget {
                   ],
                 ),
                 customTextField(
-                  hint: "Address details",
-                  title: "",
+                  hint: context.l10n.addressDetailsHint,
+                  title: context.l10n.addressDetails,
                   isPass: false,
                   controller: controller.moreDetailsController,
                   mLine: 3,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter address label';
+                      return context.l10n.enterAddressLabel;
                     }
                     return null;
                   },
@@ -149,7 +149,7 @@ class AddNewAdress extends StatelessWidget {
                             controller.flatNumberController.clear();
                             controller.moreDetailsController.clear();
 
-                            VxToast.show(context, msg: "Saved successfully");
+                            VxToast.show(context, msg: context.l10n.savedSuccessfully);
                             Get.offAll(() => const savedAddresses());
                           });
                         } catch (e) {
@@ -159,7 +159,7 @@ class AddNewAdress extends StatelessWidget {
                     },
                     color: mainColor,
                     textColor: whiteColor,
-                    title: "Save"),
+                    title: context.l10n.save),
               ],
             ),
           ),

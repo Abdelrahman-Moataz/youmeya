@@ -5,6 +5,8 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:intl/intl.dart';
 import 'package:youmeya/consent/colors.dart';
 import 'package:youmeya/controllers/home_controller.dart';
+import 'package:youmeya/l10n/l10n.dart';
+import 'package:youmeya/l10n/service_names.dart';
 
 import '../bite_screen/bite_screen.dart';
 import '../bite_screen/system_bit/system-bit.dart';
@@ -57,14 +59,14 @@ class _PlacingOrderState extends State<PlacingOrder> {
     var controller = Get.put(HomeController());
     return Scaffold(
       appBar: AppBar(
-        title: Text("${widget.title}"),
+        title: Text(localizedServiceName(context.l10n, widget.title)),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
-          const Text(
-            "How many hours do you need your helpers to stay?",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          Text(
+            context.l10n.hoursQuestion,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Row(
@@ -92,21 +94,21 @@ class _PlacingOrderState extends State<PlacingOrder> {
             }),
           ),
           const SizedBox(height: 16),
-          const Text(
-            "Service Details",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          Text(
+            context.l10n.serviceDetailsLabel,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           TextField(
             controller: serviceDetailsController,
-            decoration: const InputDecoration(
-              border: OutlineInputBorder(),
-              hintText: "Enter details about the service",
+            decoration: InputDecoration(
+              border: const OutlineInputBorder(),
+              hintText: context.l10n.serviceDetailsHint,
             ),
           ),
           const SizedBox(height: 16),
-          const Text(
-            "When would you like your service?",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          Text(
+            context.l10n.whenService,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           GestureDetector(
             onTap: () => _selectDate(context),
@@ -119,15 +121,15 @@ class _PlacingOrderState extends State<PlacingOrder> {
               child: Text(
                 selectedDate != null
                     ? "${selectedDate!.toLocal()}".split(' ')[0]
-                    : "Select Date",
+                    : context.l10n.selectDate,
                 style: const TextStyle(fontSize: 16),
               ),
             ),
           ),
           const SizedBox(height: 16),
-          const Text(
-            "What time would you like your service?",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          Text(
+            context.l10n.whatTimeService,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           GestureDetector(
             onTap: () => _selectTime(context),
@@ -140,7 +142,7 @@ class _PlacingOrderState extends State<PlacingOrder> {
               child: Text(
                 selectedTime != null
                     ? selectedTime!.format(context)
-                    : "Select Time",
+                    : context.l10n.selectTime,
                 style: const TextStyle(fontSize: 16),
               ),
             ),
@@ -205,7 +207,7 @@ class _PlacingOrderState extends State<PlacingOrder> {
 
                   // Show success message
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text("Order placed successfully!")),
+                    SnackBar(content: Text(context.l10n.orderPlacedSuccess)),
                   );
                   Get.to(BidsPage(
                     orderNumber: formattedOrderNumber,
@@ -223,13 +225,13 @@ class _PlacingOrderState extends State<PlacingOrder> {
                   // Handle Firestore error
                   print("Error adding document: $e");
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("Failed to place order. Try again.")),
+                    SnackBar(content: Text(context.l10n.orderFailed)),
                   );
                 }
               } else {
                 // Show error if fields are empty
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text("Please fill in all fields")),
+                  SnackBar(content: Text(context.l10n.fillAllFields)),
                 );
               }
             },
@@ -237,9 +239,9 @@ class _PlacingOrderState extends State<PlacingOrder> {
               backgroundColor: Colors.blue, // Replace with your main color
               minimumSize: const Size(double.infinity, 50), // Full-width button
             ),
-            child: const Text(
-              "Place Order",
-              style: TextStyle(color: Colors.white),
+            child: Text(
+              context.l10n.placeOrder,
+              style: const TextStyle(color: Colors.white),
             ),
           ),
 

@@ -103,7 +103,7 @@ class ProfileController extends GetxController {
     required String newPassword,
   }) async {
     final user = FirebaseAuth.instance.currentUser;
-    if (user == null || user.email == null) return "You are not signed in.";
+    if (user == null || user.email == null) return 'not-signed-in';
     try {
       final cred = EmailAuthProvider.credential(
         email: user.email!,
@@ -115,7 +115,8 @@ class ProfileController extends GetxController {
       return null;
     } on FirebaseAuthException catch (e) {
       isLoading(false);
-      return e.message ?? e.code;
+      // The screen turns this code into a message in the chosen language.
+      return e.code;
     }
   }
 

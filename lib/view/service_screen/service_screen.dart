@@ -54,10 +54,10 @@ class _ServiceScreenState extends State<ServiceScreen>
                     onPressed: () {
                       Get.back();
                     },
-                    icon: const Icon(Icons.arrow_back_ios),
+                    icon: const BackArrowIcon(),
                   ),
                   Text(
-                    widget.title,
+                    localizedServiceName(context.l10n, widget.title),
                     style: const TextStyle(
                       fontSize: 17,
                     ),
@@ -79,16 +79,10 @@ class _ServiceScreenState extends State<ServiceScreen>
                         color: mainColor,
                         borderRadius: BorderRadius.circular(15),
                       ),
-                      tabs: const [
-                        Tab(
-                          text: 'Top',
-                        ),
-                        Tab(
-                          text: 'Bottoms',
-                        ),
-                        Tab(
-                          text: 'Formal',
-                        )
+                      tabs: [
+                        Tab(text: context.l10n.tabTop),
+                        Tab(text: context.l10n.tabBottoms),
+                        Tab(text: context.l10n.tabFormal),
                       ],
                       controller: _tabController,
                       indicatorSize: TabBarIndicatorSize.tab,
@@ -111,7 +105,7 @@ class _ServiceScreenState extends State<ServiceScreen>
                                   );
                                 } else if (snapshot.data!.docs.isEmpty) {
                                   return Center(
-                                    child: "No Products available"
+                                    child: context.l10n.noProducts
                                         .text
                                         .color(bottom)
                                         .make(),
@@ -150,7 +144,7 @@ class _ServiceScreenState extends State<ServiceScreen>
                                             context: context,
                                           );
                                           VxToast.show(context,
-                                              msg: 'Item added to the Basket');
+                                              msg: context.l10n.itemAdded);
                                         },
                                         context1: context,
                                         context2: context,
@@ -173,7 +167,7 @@ class _ServiceScreenState extends State<ServiceScreen>
                                   );
                                 } else if (snapshot.data!.docs.isEmpty) {
                                   return Center(
-                                    child: "No Products available"
+                                    child: context.l10n.noProducts
                                         .text
                                         .color(bottom)
                                         .make(),
@@ -188,8 +182,8 @@ class _ServiceScreenState extends State<ServiceScreen>
                                               ['name'],
                                           img: snapshot.data!.docs[index]
                                               ['img'],
-                                          price:
-                                              "${snapshot.data!.docs[index]['p_price']}  EGP",
+                                          price: context.l10n.egpAmount(
+                                              "${snapshot.data!.docs[index]['p_price']}"),
                                           onTap: () {
                                             controller.addToCart(
                                               img: snapshot.data!.docs[index]
@@ -211,7 +205,7 @@ class _ServiceScreenState extends State<ServiceScreen>
                                             );
                                             VxToast.show(context,
                                                 msg:
-                                                    'Item added to the Basket');
+                                                    context.l10n.itemAdded);
                                           },
                                           context1: context,
                                           context2: context,
@@ -233,7 +227,7 @@ class _ServiceScreenState extends State<ServiceScreen>
                                   );
                                 } else if (snapshot.data!.docs.isEmpty) {
                                   return Center(
-                                    child: "No Products available"
+                                    child: context.l10n.noProducts
                                         .text
                                         .color(bottom)
                                         .make(),
@@ -248,8 +242,8 @@ class _ServiceScreenState extends State<ServiceScreen>
                                               ['name'],
                                           img: snapshot.data!.docs[index]
                                               ['img'],
-                                          price:
-                                              "${snapshot.data!.docs[index]['p_price']}  EGP",
+                                          price: context.l10n.egpAmount(
+                                              "${snapshot.data!.docs[index]['p_price']}"),
                                           onTap: () {
                                             controller.addToCart(
                                               subSubCategory:
@@ -271,7 +265,7 @@ class _ServiceScreenState extends State<ServiceScreen>
                                             );
                                             VxToast.show(context,
                                                 msg:
-                                                    'Item added to the Basket');
+                                                    context.l10n.itemAdded);
                                           },
                                           context1: context,
                                           context2: context,
