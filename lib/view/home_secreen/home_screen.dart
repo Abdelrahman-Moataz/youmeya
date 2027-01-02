@@ -215,7 +215,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                 },
                                 h: h * 0.4,
                                 w: w * 0.4,
-                                title: localizedServiceName(context.l10n, homeTitle[index]),
+                                title: localizedServiceName(
+                                    context.l10n, homeTitle[index]),
+                                showLabel:
+                                    Localizations.localeOf(context)
+                                            .languageCode ==
+                                        'ar',
                                 //color: col[index],
                                 img: servicess[index],
                               );
