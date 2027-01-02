@@ -57,3 +57,15 @@ jobs:
         with:
           name: apk
           path: build/app/outputs/flutter-apk/app-release.apk
+      # The APK people actually install comes from the apk-latest release, so
+      # every build on Main replaces that asset. The file keeps the name
+      # youmeya.apk so the existing download link keeps working.
+      - name: Name the APK like the release asset
+        if: github.ref == 'refs/heads/Main'
+        run: cp build/app/outputs/flutter-apk/app-release.apk youmeya.apk
+      - name: Publish to the apk-latest release
+        if: github.ref == 'refs/heads/Main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          files: youmeya.apk
